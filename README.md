@@ -1,12 +1,8 @@
 <div align="center">
 
-<img src="docs/screenshots/root-home.webp" alt="Dream Space · 梦境空间 — liguijiang.com" width="100%">
+<img src="docs/assets/banner.svg" alt="Dream Space · 梦境空间 — 动态横幅" width="100%">
 
-<sub>根路径：原版 YXL 的版式与组件原样恢复；DreamAI 首页主视觉 + 右下角悬浮窗，打开网站第一眼就能看到</sub>
-
-# LGJ · liguijiang.com
-
-**一个域名，全部都在这里：Dream Space（梦境空间）在根路径，DreamAI 同域在 `/ai`，全站悬浮窗随时可问。**
+<img src="docs/assets/typing.svg" alt="项目标语轮播" width="100%">
 
 [![Website](https://img.shields.io/badge/live-liguijiang.com-38BDF8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://liguijiang.com)
 [![DreamAI](https://img.shields.io/badge/DreamAI-%2Fai-6EE7F9?style=for-the-badge&logo=openai&logoColor=white)](https://liguijiang.com/ai/)
@@ -14,11 +10,15 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.115-005571?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![License](https://img.shields.io/badge/License-MIT-7FD8C4?style=for-the-badge)](LICENSE)
 
+<img src="docs/assets/live.svg" alt="站点在线状态" height="34">
+
+<sub>一个域名，全部都在这里：Dream Space（梦境空间）在根路径，DreamAI 同域在 `/ai`，全站悬浮窗随时可问。</sub>
+
 </div>
 
----
+<img src="docs/assets/divider.svg" alt="分隔线" width="100%">
 
-## ✦ 现在打开 liguijiang.com 是什么
+## 01 · 现在打开 liguijiang.com 是什么
 
 **根路径 `/` = Dream Space · 梦境空间**：版式、暖色气质、动态视频壁纸、云音乐播放器、今日一句、照片墙、文章 / 说说、3D 学院场景、Skyline 天际线等**按原版 YXL 原样恢复**；主人信息、内容、品牌换成 Dream 的：
 
@@ -35,7 +35,7 @@
 3. **导航栏 Dream AI 按钮**：渐变高亮胶囊，点击直达 `/ai/`（移动菜单同样高亮）
 4. 完整 DreamAI 应用：`https://liguijiang.com/ai/`（对话 / 工作模式 / 深度思考 / 语音 / 文档 / 桌面端下载）
 
-> 没有第二个域名；旧 `/dream`、`/yxl` 地址已 301 回根路径。`/lgj/`、`/lsl/` 保持原样。
+> 说明：没有第二个域名；旧 `/dream`、`/yxl` 地址已 301 回根路径。`/lgj/`、`/lsl/` 保持原样。
 
 | 地址 | 内容 | 技术 |
 | --- | --- | --- |
@@ -48,9 +48,28 @@
 | `/lgj/`、`/lsl/` | 备赛站 / 刷题工具与实验平台 | 静态 |
 | `/dream`、`/yxl` | 301 → `/`（旧链接自动回家） | Nginx |
 
----
+<img src="docs/assets/divider.svg" alt="分隔线" width="100%">
 
-## ✦ 界面预览
+## 02 · 技术栈星图
+
+<div align="center">
+
+<img src="docs/assets/orbit.svg" alt="技术栈轨道图" width="620">
+
+</div>
+
+中心为同域双应用入口（`/` 与 `/ai`），环绕节点对应站点实际使用的技术：
+
+1. **Next.js 16 + React 19 + Tailwind 4**：Dream Space 前端，根路径承载，无 basePath
+2. **FastAPI 0.115**：Dream Space API（8001）与 DreamAI 后端（8010）双进程
+3. **SSE**：`/ai/api/chat` 流式对话，悬浮窗与完整版共用后端与限流额度
+4. **Three.js / WebGL 2**：Skyline Express 4 分 16 秒实时 3D 轻轨
+5. **3D Gaussian Splatting**：704 万高斯点重建的 3D 学院场景
+6. **Nginx**：统一入口与路由，`/dream`、`/yxl` 301 回根
+
+<img src="docs/assets/divider.svg" alt="分隔线" width="100%">
+
+## 03 · 界面预览
 
 <table>
 <tr>
@@ -71,11 +90,18 @@
 </tr>
 </table>
 
+<p align="center">
 <img src="docs/screenshots/mobile.webp" alt="手机端首页" width="30%"> <img src="docs/screenshots/skyline-mobile.webp" alt="Skyline 手机轻享版" width="65%">
+</p>
 
----
+<p align="center">
+<sub>动态预览：Skyline Express 轻轨驶过天际线（动画演示）</sub><br>
+<img src="docs/assets/skyline.svg" alt="Skyline Express 动画" width="700">
+</p>
 
-## ✦ 架构
+<img src="docs/assets/divider.svg" alt="分隔线" width="100%">
+
+## 04 · 架构
 
 ```text
                           https://liguijiang.com
@@ -104,7 +130,7 @@
                             └── /assets/ /docs.html /download.html → DreamAI 静态
 ```
 
-> 悬浮窗直接请求同源 `/ai/api/chat`（SSE），不另起服务、不复制 API Key；与 `/ai/` 主应用共用 DreamAI 后端与限流额度。
+> 说明：悬浮窗直接请求同源 `/ai/api/chat`（SSE），不另起服务、不复制 API Key；与 `/ai/` 主应用共用 DreamAI 后端与限流额度。
 
 | 进程 | 端口 | 托管 | cwd |
 | --- | --- | --- | --- |
@@ -116,9 +142,9 @@
 
 详见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) 与 [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)。
 
----
+<img src="docs/assets/divider.svg" alt="分隔线" width="100%">
 
-## ✦ 仓库结构
+## 05 · 仓库结构
 
 ```text
 LGJ/
@@ -148,57 +174,60 @@ LGJ/
 │   ├── init-db.py / seed-space.py / start-backend.sh
 ├── docs/
 │   ├── ARCHITECTURE.md · DEPLOYMENT.md · BACKUP-YXL.md
-│   └── screenshots/
+│   ├── screenshots/        # 静态界面预览
+│   └── assets/             # README 动画素材（SVG：banner / typing / divider / orbit / live / skyline）
 ├── LICENSE · README.md
 ```
 
-> 不纳入版本控制：`node_modules`、`.next*`、`.env`、`uploads/` 实际内容、`web/downloads/` 桌面安装包（610 MB，线上仍可下载）。`public/live2d/` 已随 Live2D 移除而删除（原件在私有 YXL 备份仓库）。
+> 说明：不纳入版本控制：`node_modules`、`.next*`、`.env`、`uploads/` 实际内容、`web/downloads/` 桌面安装包（610 MB，线上仍可下载）。`public/live2d/` 已随 Live2D 移除而删除（原件在私有 YXL 备份仓库）。
 
----
+<img src="docs/assets/divider.svg" alt="分隔线" width="100%">
 
-## ✦ 这一版的改动（v1.2）
+## 06 · 这一版的改动（v1.2）
 
 **去掉 / 改名**
 
-- ❌ **Live2D 看板娘全部移除**：组件、样式、`public/live2d/` 213.9 MB 资源、Nginx `/live2d/` 路由、文档描述全部清掉
-- ✏️ 品牌：`Dream 专属站点` → **Dream Space · 梦境空间**（标题 / Logo / 欢迎页 / 页脚 / 项目名 / 文章 / 数据库站点配置）
-- ✏️ 学院页：`Dream 的 3D 学院场景` → **3D 学院场景**；`3DGS 学院实景` 相关公开文案统一为「3D 学院场景」
-- ✏️ 真实姓名：**只在开发者档案页 `/developer` 保留「李贵江」**；首页、关于、个人卡片、文章、说说、留言、图片说明、项目、公告、DreamAI 页面与 AI 人格全部改成 **Dream / LiGuijiang**（AI 现在会回答“由 Dream 独立研发的 Dream AI”）
-  - 首页个人卡片：`Dream @LiGuijiang`（原来显示“李贵江”）
-  - **管理员账号（照片墙登录弹窗 + `/admin/` 管理后台）统一为 `LGJ`**；密码只以 bcrypt 哈希形式保存在服务器 `.env` / 数据库，不写入仓库正文
-  - DreamAI 页面作者署名、`OWNER_NAME` 人格配置同步为 Dream / LiGuijiang；私人主人档案不动
+1. **移除 · Live2D 看板娘全部移除**：组件、样式、`public/live2d/` 213.9 MB 资源、Nginx `/live2d/` 路由、文档描述全部清掉
+2. **更名 · 品牌**：`Dream 专属站点` → **Dream Space · 梦境空间**（标题 / Logo / 欢迎页 / 页脚 / 项目名 / 文章 / 数据库站点配置）
+3. **更名 · 学院页**：`Dream 的 3D 学院场景` → **3D 学院场景**；`3DGS 学院实景` 相关公开文案统一为「3D 学院场景」
+4. **更名 · 真实姓名**：**只在开发者档案页 `/developer` 保留「李贵江」**；首页、关于、个人卡片、文章、说说、留言、图片说明、项目、公告、DreamAI 页面与 AI 人格全部改成 **Dream / LiGuijiang**（AI 现在会回答“由 Dream 独立研发的 Dream AI”）
+   - 首页个人卡片：`Dream @LiGuijiang`（原来显示“李贵江”）
+   - **管理员账号（照片墙登录弹窗 + `/admin/` 管理后台）统一为 `LGJ`**；密码只以 bcrypt 哈希形式保存在服务器 `.env` / 数据库，不写入仓库正文
+   - DreamAI 页面作者署名、`OWNER_NAME` 人格配置同步为 Dream / LiGuijiang；私人主人档案不动
 
 **新增 DreamAI 存在感**
 
-- 🚀 **首页第一屏 DreamAI Hero**：深蓝星空卡片（图标、徽标、标语、快捷提问、直接输入框），不再只是一个小横幅
-- 💬 **DreamAI 悬浮窗**（全站）：右下角常驻按钮 → 400×640 聊天窗，支持 SSE 流式输出、快捷提问、新对话、错误提示、完整版 `/ai/` 入口；手机端自动变成全宽大窗、按钮变成圆形图标
-- 🔵 **导航栏 Dream AI** 改为 sky→cyan→indigo 渐变大按钮（桌面 + 移动菜单），并保留 `/ai/` 直达
-- 🔗 首页快捷提问 / 输入框 → 自动打开悬浮窗并发送问题（无需跳页）
+1. **新增 · 首页第一屏 DreamAI Hero**：深蓝星空卡片（图标、徽标、标语、快捷提问、直接输入框），不再只是一个小横幅
+2. **新增 · DreamAI 悬浮窗**（全站）：右下角常驻按钮 → 400×640 聊天窗，支持 SSE 流式输出、快捷提问、新对话、错误提示、完整版 `/ai/` 入口；手机端自动变成全宽大窗、按钮变成圆形图标
+3. **调整 · 导航栏 Dream AI** 改为 sky→cyan→indigo 渐变大按钮（桌面 + 移动菜单），并保留 `/ai/` 直达
+4. **联动 · 首页快捷提问 / 输入框** → 自动打开悬浮窗并发送问题（无需跳页）
 
 **保留**
 
-- 原版 YXL 的布局、暖色气质、动态视频壁纸、云音乐（原歌单）、今日一句、照片墙、开发者公告信、3D 学院、Skyline、文章 / 说说 / 留言 / 小说 / 收藏夹 / 花园 / 归档 / 音乐 / 友链…
-- Skyline Express 的「1:1 原作 · Qiuzizhao」署名与 Three.js MIT 声明
-- 同域结构：`/` Dream Space，`/ai/` DreamAI；`/dream`、`/yxl` → 301 `/`；`/lgj/`、`/lsl/` 不变
-- 图三头像、Dream 的 6 篇文章 / 8 条说说 / 3 个相册 14 张图 / 4 条留言
+1. 原版 YXL 的布局、暖色气质、动态视频壁纸、云音乐（原歌单）、今日一句、照片墙、开发者公告信、3D 学院、Skyline、文章 / 说说 / 留言 / 小说 / 收藏夹 / 花园 / 归档 / 音乐 / 友链…
+2. Skyline Express 的「1:1 原作 · Qiuzizhao」署名与 Three.js MIT 声明
+3. 同域结构：`/` Dream Space，`/ai/` DreamAI；`/dream`、`/yxl` → 301 `/`；`/lgj/`、`/lsl/` 不变
+4. 图三头像、Dream 的 6 篇文章 / 8 条说说 / 3 个相册 14 张图 / 4 条留言
 
----
+<img src="docs/assets/divider.svg" alt="分隔线" width="100%">
 
-## ✦ 数据、备份与隐私
+## 07 · 数据、备份与隐私
 
-- 本仓库 **不包含** 旧 YXL 的任何个人数据（她的照片、留言、数据库、密钥）；Dream Space 是新的 Dream 内容 + 图三头像。
-- 旧 YXL 原站完整备份在私有仓库 `Li-Guijiang/YXL`：分支 `backup/full-site-2026-12-20`，tag `yxl-server-backup-2026-12-20`，2,478 文件 / 约 272 MiB，数据库 20 表 1,122 行恢复校验通过，见 [docs/BACKUP-YXL.md](docs/BACKUP-YXL.md)。服务器 YXL 目录与数据库已删除，`/yxl`、`/dream` 均 301 回根。
-- 真实姓名「李贵江」仅存在：开发者档案页（公开）、后台管理员资料 / 私人主人档案（非公开）；其他所有公开文案均为 Dream / LiGuijiang。
-- 本仓库不包含 `.env`、数据库密码、管理员口令、访客数据。
+1. 本仓库 **不包含** 旧 YXL 的任何个人数据（她的照片、留言、数据库、密钥）；Dream Space 是新的 Dream 内容 + 图三头像。
+2. 旧 YXL 原站完整备份在私有仓库 `Li-Guijiang/YXL`：分支 `backup/full-site-2026-12-20`，tag `yxl-server-backup-2026-12-20`，2,478 文件 / 约 272 MiB，数据库 20 表 1,122 行恢复校验通过，见 [docs/BACKUP-YXL.md](docs/BACKUP-YXL.md)。服务器 YXL 目录与数据库已删除，`/yxl`、`/dream` 均 301 回根。
+3. 真实姓名「李贵江」仅存在：开发者档案页（公开）、后台管理员资料 / 私人主人档案（非公开）；其他所有公开文案均为 Dream / LiGuijiang。
+4. 本仓库不包含 `.env`、数据库密码、管理员口令、访客数据。
 
----
+<img src="docs/assets/divider.svg" alt="分隔线" width="100%">
 
-## ✦ 致谢 & License
+## 08 · 致谢与 License
 
-- **Skyline Express 原作**：[Qiuzizhao](https://github.com/Qiuzizhao)（`Qiuzizhao/skyline-express`）。页面保留「1:1 原作 · Qiuzizhao」署名；内置 Three.js MIT 声明随原文件保留。
-- **DreamAI**：Dream（LiGuijiang），[DreamAI 仓库](https://github.com/Li-Guijiang/DreamAI)。
-- 其他第三方库版权归各自作者；Vue 管理后台基于 Vue 3 / Element Plus 等开源项目构建。
-- 本仓库代码以 **MIT License** 发布（见 [LICENSE](LICENSE)）；原 YXL 备份与第三方素材除外。
+1. **Skyline Express 原作**：[Qiuzizhao](https://github.com/Qiuzizhao)（`Qiuzizhao/skyline-express`）。页面保留「1:1 原作 · Qiuzizhao」署名；内置 Three.js MIT 声明随原文件保留。
+2. **DreamAI**：Dream（LiGuijiang），[DreamAI 仓库](https://github.com/Li-Guijiang/DreamAI)。
+3. 其他第三方库版权归各自作者；Vue 管理后台基于 Vue 3 / Element Plus 等开源项目构建。
+4. 本仓库代码以 **MIT License** 发布（见 [LICENSE](LICENSE)）；原 YXL 备份与第三方素材除外。
+
+<img src="docs/assets/divider.svg" alt="分隔线" width="100%">
 
 <div align="center">
 

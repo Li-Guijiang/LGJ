@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 42" width="260" height="42" role="img" aria-label="站点在线状态">
+<rect x="1" y="1" width="258" height="40" rx="10" fill="#0d1b35" stroke="#34d399" stroke-opacity="0.45"/>
+<circle cx="22" cy="21" r="6" fill="#34d399" opacity="0.35"><animate attributeName="r" values="6;11;6" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.45;0;0.45" dur="2s" repeatCount="indefinite"/></circle>
+<circle cx="22" cy="21" r="5" fill="#34d399"/>
+<text x="40" y="27" font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif" font-size="14" font-weight="600" fill="#a7f3d0">liguijiang.com · ONLINE</text>
+</svg>
