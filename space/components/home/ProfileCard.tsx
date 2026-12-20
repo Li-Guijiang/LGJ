@@ -16,7 +16,7 @@ export default function ProfileCard({
       <div className="flex items-start justify-between relative z-10">
         <div className="flex items-center gap-4 md:gap-6">
           <div className="flex-shrink-0">
-            <div className="w-16 h-16 md:w-24 md:h-24 rounded-full bg-gradient-to-tr from-cyan-300 via-sky-400 to-indigo-500 p-[3px] shadow-lg shadow-cyan-500/20 transition-all duration-500 hover:shadow-xl hover:scale-110 hover:rotate-6 cursor-pointer">
+            <div className="w-16 h-16 md:w-24 md:h-24 rounded-full bg-gradient-to-tr from-sky-400 via-indigo-400 to-purple-400 p-[3px] shadow-lg transition-all duration-500 hover:shadow-xl hover:scale-110 hover:rotate-6 cursor-pointer">
               <img
                 src={siteConfig.avatarUrl}
                 alt="avatar"
@@ -27,18 +27,10 @@ export default function ProfileCard({
             </div>
           </div>
           <div>
-            <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.22em] text-cyan-600 dark:text-cyan-300 md:mb-1.5 md:text-[10px]">
-              Dream Space · Full-stack / AI
-            </p>
-            <div className="mb-1 md:mb-2 flex flex-wrap items-baseline gap-x-2">
-              <h1 className="text-xl md:text-3xl font-bold text-slate-900 dark:text-white tracking-wider transition-colors duration-700">
-                {siteConfig.authorName}
-              </h1>
-              <span className="text-sm md:text-lg font-semibold text-cyan-600 dark:text-cyan-300">
-                @{siteConfig.nickname}
-              </span>
-            </div>
-            <p className="text-sm md:text-base text-slate-700 dark:text-slate-300 font-medium leading-relaxed max-w-lg transition-colors duration-700">
+            <h1 className="text-xl md:text-3xl font-bold text-slate-900 dark:text-white mb-1 md:mb-2 tracking-wider transition-colors duration-700">
+              {siteConfig.authorName}
+            </h1>
+            <p className="text-sm md:text-base text-slate-700 dark:text-slate-300 font-medium leading-relaxed max-w-md transition-colors duration-700">
               {siteConfig.bio}
             </p>
           </div>
@@ -55,14 +47,14 @@ export default function ProfileCard({
           <div className="w-px h-10 bg-slate-300/50 dark:bg-slate-700 hidden md:block" />
           <StatItem
             count={chatterCount}
-            label="动态"
-            color="text-cyan-600 dark:text-cyan-400"
+            label="说说"
+            color="text-purple-600 dark:text-purple-400"
           />
           <div className="w-px h-10 bg-slate-300/50 dark:bg-slate-700 hidden md:block" />
           <StatItem
             count={photoCount}
             label="照片"
-            color="text-sky-600 dark:text-sky-400"
+            color="text-pink-600 dark:text-pink-400"
           />
         </div>
 

@@ -39,7 +39,7 @@ export default function WorldTimeApp() {
     setError("");
     setResult(null);
     try {
-      const res = await fetch(`/dream/api/uapis?path=misc/worldtime&city=${encodeURIComponent(tz)}`);
+      const res = await fetch(`/api/uapis?path=misc/worldtime&city=${encodeURIComponent(tz)}`);
       const data = await res.json();
       if (!res.ok) {
         setError(data.message || "查询失败");

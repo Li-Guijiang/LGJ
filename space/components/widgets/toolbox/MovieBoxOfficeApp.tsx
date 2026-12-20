@@ -45,7 +45,7 @@ export default function MovieBoxOfficeApp() {
 
   useEffect(() => {
     setLoading(true);
-    fetch("/dream/api/uapis?path=misc/movie-box-office")
+    fetch("/api/uapis?path=misc/movie-box-office")
       .then((res) => res.json().then((d) => ({ ok: res.ok, data: d })))
       .then(({ ok, data }) => {
         if (!ok) setError(data.message || "获取失败");

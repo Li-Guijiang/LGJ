@@ -29,7 +29,7 @@ export default function PhoneInfoApp() {
     setError("");
     setResult(null);
     try {
-      const res = await fetch(`/dream/api/uapis?path=misc/phoneinfo&phone=${phone.trim()}`);
+      const res = await fetch(`/api/uapis?path=misc/phoneinfo&phone=${phone.trim()}`);
       const data = await res.json();
       if (!res.ok) {
         setError(data.message || "查询失败");

@@ -35,7 +35,7 @@ import {
 const navLinks: { href: string; label: string; icon: typeof Home; external?: boolean }[] = [
   { href: "/", label: "首页", icon: Home },
   { href: "/posts", label: "文章", icon: BookOpen },
-  { href: "/moments", label: "动态", icon: MessageSquare },
+  { href: "/moments", label: "说说", icon: MessageSquare },
   { href: "/messages", label: "留言", icon: Newspaper },
   { href: "/novel", label: "小说", icon: Library },
   { href: "/bookmark", label: "收藏夹", icon: Bookmark },
@@ -213,8 +213,11 @@ export default function Navbar() {
               <span className={`text-xl font-bold tracking-tight ${easterEgg ? "text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-yellow-500 via-green-500 via-blue-500 to-purple-500" : "text-slate-800 dark:text-white"}`} style={{ fontFamily: "'Noto Serif SC', serif" }}>
                 Dream
               </span>
-              <span className={`ml-1 text-xl font-bold tracking-tight ${easterEgg ? "text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-yellow-500 via-green-500 via-blue-500 to-purple-500" : "bg-gradient-to-r from-sky-500 to-cyan-500 bg-clip-text text-transparent dark:from-sky-300 dark:to-cyan-300"}`} style={{ fontFamily: "'Noto Serif SC', serif" }}>
-                Space
+              <span className={`text-xl font-bold ${easterEgg ? "text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-yellow-500 via-green-500 via-blue-500 to-purple-500" : "text-sky-500 dark:text-sky-400"}`} style={{ fontFamily: "serif" }}>
+                专属
+              </span>
+              <span className={`text-xl font-bold tracking-tight ${easterEgg ? "text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-yellow-500 via-green-500 via-blue-500 to-purple-500" : "text-slate-800 dark:text-white"}`} style={{ fontFamily: "'Noto Serif SC', serif" }}>
+                站点
               </span>
             </Link>
 
@@ -228,8 +231,6 @@ export default function Navbar() {
                     <a
                       key={link.href}
                       href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="relative ml-0.5 flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-cyan-500/20 bg-cyan-500/10 px-2.5 py-1.5 text-[12.5px] font-semibold text-cyan-700 transition-all duration-200 hover:bg-cyan-500/15 hover:text-cyan-800 dark:border-cyan-300/20 dark:text-cyan-200 dark:hover:text-white xl:text-[13px]"
                     >
                       <Icon className="hidden h-3.5 w-3.5 shrink-0 2xl:block" />
@@ -333,14 +334,12 @@ export default function Navbar() {
                     <a
                       key={link.href}
                       href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       onClick={() => setIsMobileMenuOpen(false)}
                       className="flex items-center gap-3 rounded-lg px-4 py-3 text-cyan-700 transition-colors hover:bg-cyan-500/10 dark:text-cyan-300"
                     >
                       <Icon className="w-5 h-5" />
                       <span className="font-medium">{link.label}</span>
-                      <span className="ml-auto rounded-full bg-cyan-500/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider">根站入口 ↗</span>
+                      <span className="ml-auto rounded-full bg-cyan-500/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider">AI 助手</span>
                     </a>
                   );
                 }

@@ -47,14 +47,14 @@ export default function LatestPostsCarousel() {
         className="relative flex-1 min-h-[160px] md:min-h-[160px] rounded-3xl overflow-hidden group cursor-pointer"
       >
         <Image
-          src={hero.cover || "/dream/images/dream/dreamai-desktop.png"}
+          src={hero.cover || "/images/dream/skyline-cover.webp"}
           alt={hero.title}
           fill
           className="object-cover transition-transform duration-700 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, 66vw"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
         {/* 底部信息 */}
         <div className="absolute bottom-0 left-0 right-0 p-5">
@@ -89,7 +89,7 @@ export default function LatestPostsCarousel() {
               className="relative rounded-2xl overflow-hidden group cursor-pointer h-[80px]"
             >
               <Image
-                src={post.cover || "/dream/images/dream/dreamai-desktop.png"}
+                src={post.cover || "/images/dream/skyline-cover.webp"}
                 alt={post.title}
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-105"

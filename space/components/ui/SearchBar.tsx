@@ -8,7 +8,7 @@ export default function SearchBar() {
   const [value, setValue] = useState("");
 
   function handleSubmit() {
-    if (value.trim().toLowerCase() === "dream2026") {
+    if (value.trim() === "5201314") {
       localStorage.setItem("garden-unlock", "true");
       router.push("/garden");
       setValue("");
@@ -27,7 +27,7 @@ export default function SearchBar() {
         <input
           type="text"
           className="w-full pl-14 pr-6 py-4 bg-white/50 dark:bg-slate-800/50 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-3xl shadow-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-slate-800 dark:text-slate-200 transition-all placeholder-slate-500 dark:placeholder-slate-400 font-medium text-lg"
-          placeholder="输入暗号 dream2026，打开隐藏的星港花园..."
+          placeholder="输入暗号探索更多..."
           value={value}
           onChange={(e) => setValue(e.target.value)}
           autoComplete="off"

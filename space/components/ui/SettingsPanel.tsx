@@ -29,17 +29,7 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
         <h3 className="text-sm font-bold text-slate-900 dark:text-white">设置</h3>
       </div>
 
-      {/* 背景设置：使用固定 Dream 渐变时不再展示图片选择 */}
-      {siteConfig.useGradient ? (
-        <div className="mb-4 rounded-xl border border-cyan-500/15 bg-cyan-500/[0.06] p-3 dark:border-cyan-300/10 dark:bg-cyan-400/[0.045]">
-          <p className="text-xs font-semibold text-slate-700 dark:text-slate-200">Dream 主题渐变</p>
-          <p className="mt-1 text-[10px] leading-4 text-slate-500 dark:text-slate-400">
-            当前使用深蓝 / 青 / 靛蓝渐变背景，无需加载视频与图片。
-          </p>
-          <div className="mt-2 h-2 w-full rounded-full bg-gradient-to-r from-cyan-300 via-sky-400 to-indigo-500" />
-        </div>
-      ) : (
-      /* 背景图片选择 */
+      {/* 背景图片选择 */}
       <div className="mb-4">
         <div className="flex items-center justify-between mb-2">
           <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
@@ -155,7 +145,6 @@ export default function SettingsPanel({ onClose }: { onClose: () => void }) {
           </div>
         </div>
       </div>
-      )}
 
       {/* 模糊度调节 */}
       <div className="mb-4">

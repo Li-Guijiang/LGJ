@@ -6,12 +6,12 @@ import { motion, AnimatePresence } from "framer-motion";
 /**
  * 首页「今日一句」卡片。
  *
- * 本地内置短句池，零外部依赖，随机切换，保证任何网络环境下都能稳定展示。
- * 内容围绕开发、AI 与长期主义，和 Dream Space 的调性保持一致。
+ * 早期版本依赖外部接口获取随机文案，接口不可用时会显示「获取失败」，
+ * 且内容调性与本站「温暖正向」的定位不符。现改为本地内置短句池，
+ * 零外部依赖，随机切换，保证任何网络环境下都能稳定展示。
  */
 const QUOTES: string[] = [
-  "先让它能跑起来，再让它变得更好。",
-  "把模糊的念头写成代码，是离想法最近的一步。",
+  "把方案再打磨一遍，离能落地就更近一点。",
   "遇到问题先沉住气，再一点点拆开。",
   "今天多写对一行，明天就少查一次错。",
   "慢一点没关系，方向对了就好。",
@@ -20,10 +20,9 @@ const QUOTES: string[] = [
   "连续的正向反馈，来自一次次把细节做扎实。",
   "专注本身就是一种很有力量的状态。",
   "允许自己休息，也是长期主义的一部分。",
-  "代码会报错，但认真不会白费。",
+  "今天也要记得给自己一点肯定。",
+  "代码会报错，但努力不会白费。",
   "稳住节奏，比一时的冲刺更可靠。",
-  "先完成，再完美；先上线，再迭代。",
-  "把想法交给 Dream，让每个灵感都有回响。",
 ];
 
 export default function DogDiary() {
@@ -54,7 +53,7 @@ export default function DogDiary() {
       >
         <div>
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[10px] font-black text-cyan-600 dark:text-cyan-300 tracking-widest uppercase bg-cyan-500/10 dark:bg-cyan-400/10 px-2 py-0.5 rounded-sm shadow-sm">
+            <span className="text-[10px] font-black text-pink-500 dark:text-pink-400 tracking-widest uppercase bg-white/50 dark:bg-slate-900/50 px-2 py-0.5 rounded-sm shadow-sm">
               今日一句
             </span>
             <button
@@ -65,7 +64,7 @@ export default function DogDiary() {
               }}
               title="换一句"
               aria-label="换一句"
-              className="p-1.5 rounded-lg text-slate-400 hover:text-cyan-600 hover:bg-white/50 dark:hover:bg-slate-700/50 transition-colors"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-pink-500 hover:bg-white/50 dark:hover:bg-slate-700/50 transition-colors"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -121,7 +120,7 @@ export default function DogDiary() {
               <button
                 type="button"
                 onClick={pick}
-                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-500 text-white font-bold text-sm hover:brightness-110 transition-all"
+                className="w-full py-2.5 rounded-xl bg-pink-500 text-white font-bold text-sm hover:bg-pink-600 transition-colors"
               >
                 换一句
               </button>

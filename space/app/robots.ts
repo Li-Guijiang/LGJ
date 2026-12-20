@@ -6,10 +6,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/dream/api/", "/dream/admin/", "/dream/skyline-express/play/"],
+        disallow: ["/api/", "/admin/", "/skyline-express/play/", "/ai/api/"],
       },
     ],
-    sitemap: "https://liguijiang.com/dream/sitemap.xml",
+    sitemap: "https://liguijiang.com/sitemap.xml",
     host: "https://liguijiang.com",
   };
 }

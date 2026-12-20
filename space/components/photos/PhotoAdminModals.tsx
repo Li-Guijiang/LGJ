@@ -249,7 +249,7 @@ export function AlbumFormModal({
             maxLength={100}
             className="w-full px-4 py-2.5 rounded-xl bg-white/70 dark:bg-slate-800/70 border border-slate-200/70 dark:border-white/10 text-sm text-slate-800 dark:text-white outline-none focus:border-sky-400"
             data-testid="album-title-input"
-            placeholder="例如：Skyline 实机、DreamAI 设计、学院实景"
+            placeholder="例如：Skyline 实机、学院场景、DreamAI"
           />
         </div>
         <div>

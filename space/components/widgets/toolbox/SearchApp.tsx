@@ -54,7 +54,7 @@ export default function SearchApp() {
       if (filetype.trim()) body.filetype = filetype.trim();
       if (timeRange) body.time_range = timeRange;
 
-      const res = await fetch("/dream/api/uapis?path=search/aggregate", {
+      const res = await fetch("/api/uapis?path=search/aggregate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),

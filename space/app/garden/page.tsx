@@ -114,7 +114,7 @@ export default function GardenPage() {
   const [recentPosts, setRecentPosts] = useState<PostItem[]>([]);
   const [postCount, setPostCount] = useState(0);
   const [chatterCount, setChatterCount] = useState(0);
-  const [trendData, setTrendData] = useState<Array<{ date: string; 文章: number; 动态: number }>>([]);
+  const [trendData, setTrendData] = useState<Array<{ date: string; 文章: number; 说说: number }>>([]);
   const [categoryData, setCategoryData] = useState<Array<{ name: string; value: number; color: string }>>([]);
   const [activePie, setActivePie] = useState<number | undefined>();
   const days = getDaysSince(siteConfig.buildDate);
@@ -128,17 +128,17 @@ export default function GardenPage() {
       getPosts({ status: "published", page: 1, size: 100 }),
       getChatters({ status: "published", page: 1, size: 100 }),
     ]).then(([posts, chatters]) => {
-      const map = new Map<string, { 文章: number; 动态: number }>();
+      const map = new Map<string, { 文章: number; 说说: number }>();
       posts.forEach((p) => {
         const d = (p.published_at ?? p.created_at).slice(0, 10);
-        const entry = map.get(d) ?? { 文章: 0, 动态: 0 };
+        const entry = map.get(d) ?? { 文章: 0, 说说: 0 };
         entry.文章++;
         map.set(d, entry);
       });
       chatters.forEach((c) => {
         const d = c.created_at.slice(0, 10);
-        const entry = map.get(d) ?? { 文章: 0, 动态: 0 };
-        entry.动态++;
+        const entry = map.get(d) ?? { 文章: 0, 说说: 0 };
+        entry.说说++;
         map.set(d, entry);
       });
       const days10 = Array.from({ length: 10 }, (_, i) => {
@@ -149,7 +149,7 @@ export default function GardenPage() {
       const data = days10.map((d) => ({
         date: d.slice(5),
         文章: map.get(d)?.文章 ?? 0,
-        动态: map.get(d)?.动态 ?? 0,
+        说说: map.get(d)?.说说 ?? 0,
       }));
       setTrendData(data);
     }).catch(() => {});
@@ -165,7 +165,7 @@ export default function GardenPage() {
       const colors = ["#0ea5e9", "#f59e0b", "#8b5cf6", "#ec4899"];
       setCategoryData([
         { name: "文章", value: posts.count, color: colors[0] },
-        { name: "动态", value: chatters.count, color: colors[1] },
+        { name: "说说", value: chatters.count, color: colors[1] },
         { name: "留言", value: countReplies(messages), color: colors[2] },
         { name: "照片", value: photoCount, color: colors[3] },
       ]);
@@ -175,7 +175,7 @@ export default function GardenPage() {
   const statCards = [
     { icon: Calendar, label: "运行天数", value: days, suffix: " 天", color: "from-indigo-500 to-indigo-600", ring: "ring-indigo-500/20" },
     { icon: FileText, label: "文章", value: postCount, suffix: " 篇", color: "from-sky-500 to-sky-600", ring: "ring-sky-500/20" },
-    { icon: MessageCircle, label: "动态", value: chatterCount, suffix: " 条", color: "from-amber-500 to-amber-600", ring: "ring-amber-500/20" },
+    { icon: MessageCircle, label: "说说", value: chatterCount, suffix: " 条", color: "from-amber-500 to-amber-600", ring: "ring-amber-500/20" },
     { icon: Gamepad2, label: "工具", value: 54, suffix: " 个", color: "from-rose-500 to-rose-600", ring: "ring-rose-500/20" },
   ];
 
@@ -232,7 +232,7 @@ export default function GardenPage() {
                 <YAxis tick={{ fontSize: 12, fill: "#94a3b8" }} axisLine={false} tickLine={false} allowDecimals={false} />
                 <Tooltip content={<ChartTooltip />} />
                 <Line type="monotone" dataKey="文章" stroke="#6366f1" strokeWidth={2.5} dot={{ r: 4, fill: "#6366f1" }} activeDot={{ r: 6 }} />
-                <Line type="monotone" dataKey="动态" stroke="#f59e0b" strokeWidth={2.5} dot={{ r: 4, fill: "#f59e0b" }} activeDot={{ r: 6 }} />
+                <Line type="monotone" dataKey="说说" stroke="#f59e0b" strokeWidth={2.5} dot={{ r: 4, fill: "#f59e0b" }} activeDot={{ r: 6 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -266,7 +266,7 @@ export default function GardenPage() {
                 </Pie>
                 <Tooltip
                   formatter={(value, name) => {
-                    const units: Record<string, string> = { 文章: "篇", 动态: "条", 留言: "条", 照片: "张" };
+                    const units: Record<string, string> = { 文章: "篇", 说说: "条", 留言: "条", 照片: "张" };
                     return [`${value} ${units[name as string] ?? ""}`, name];
                   }}
                   contentStyle={{
@@ -380,7 +380,7 @@ export default function GardenPage() {
       {/* ── bottom bar ── */}
       <motion.div variants={fadeIn} className="text-center py-2">
         <p className="text-[10px] text-slate-400 dark:text-slate-600">
-          悄悄告诉你，这个页面的暗号是 dream2026
+          悄悄告诉你，这个页面的暗号是 5201314
         </p>
       </motion.div>
     </motion.div>

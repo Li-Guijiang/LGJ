@@ -1,6 +1,6 @@
-# Dream Space Backend
+# Dream 专属站点 Backend
 
-FastAPI + SQLModel + MySQL backend for [Dream Space](https://liguijiang.com/dream).
+FastAPI + SQLModel + MySQL backend for the Dream 专属站点 at [liguijiang.com](https://liguijiang.com).
 
 ## What is here
 
@@ -17,8 +17,8 @@ backend/
 │   ├── config.py            # .env driven settings
 │   └── database.py          # engine + init_db()
 ├── admin/                   # Vue 3 admin console source + prebuilt dist
-│   └── dist/                # already patched to /dream/admin and /dream/api
-├── uploads/                 # runtime uploads (empty in repo; served at /dream/uploads/)
+│   └── dist/                # already patched to /dream/admin and /api
+├── uploads/                 # runtime uploads (empty in repo; served at /uploads/)
 ├── seed_dream.py            # Dream content seed (posts / chatters / albums / messages / config)
 ├── requirements.txt
 └── .env.example
@@ -44,7 +44,7 @@ uvicorn app.main:app --host 0.0.0.0 --port 8001
 
 ## API quick reference
 
-All routes below are proxied at `https://liguijiang.com/dream/api/…`:
+All routes below are proxied at `https://liguijiang.com/api/…`:
 
 | Method | Path | Notes |
 | --- | --- | --- |
@@ -58,10 +58,10 @@ All routes below are proxied at `https://liguijiang.com/dream/api/…`:
 | GET | `/api/site-config` | site title / description / ICP |
 | GET | `/api/visitors` / stats | visitor analytics |
 | POST | `/api/photo-admin/login` etc. | album admin (bcrypt + session token) |
-| POST | `/api/upload` | image upload → `/dream/uploads/…` |
+| POST | `/api/upload` | image upload → `/uploads/…` |
 | GET | `/api/dashboard/*` | admin dashboard |
 
-The Vue admin at `/dream/admin/` uses the same `/dream/api` prefix. Login uses `PHOTO_ADMIN_USERNAME` + password whose bcrypt hash is `PHOTO_ADMIN_PASSWORD_HASH` in `.env`; active sessions live in `photo_admin_session`.
+The Vue admin at `/admin/` uses the same `/api` prefix. Login uses `PHOTO_ADMIN_USERNAME` + password whose bcrypt hash is `PHOTO_ADMIN_PASSWORD_HASH` in `.env`; active sessions live in `photo_admin_session`.
 
 ## Notes
 

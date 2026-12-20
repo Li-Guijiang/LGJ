@@ -143,7 +143,7 @@ function mergeMyMessages(server: MessageItem[]): MessageItem[] {
 
 /** 数据库只存短标识 preset:N，渲染时再映射为内联 SVG，避免长 data URI 被字段长度截断 */
 function avatarSrc(value?: string): string {
-  if (!value) return "/dream/images/dream/avatar-dream.jpg";
+  if (!value) return "/images/dream/avatar-dream.jpg";
   const match = /^preset:(\d+)$/.exec(value);
   if (match) {
     const idx = Number(match[1]);
@@ -284,7 +284,7 @@ export default function MessagesPage() {
   }, []);
 
   function handleLogin() {
-    window.location.href = "/dream/api/auth/github/login";
+    window.location.href = "/api/auth/github/login";
   }
 
   function handleLogout() {

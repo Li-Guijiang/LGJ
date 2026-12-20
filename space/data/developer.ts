@@ -24,10 +24,10 @@ export const developer = {
   letter: "D",
   role: "全栈开发者 · AI 应用 · 数据与 3D",
   tagline: "把想法做成能跑的东西。",
-  avatar: "/dream/images/developer/avatar-real.jpg",
-  avatarMoe: "/dream/images/developer/avatar-moe.jpg",
+  avatar: "/images/dream/avatar-dream.jpg",
+  avatarMoe: "/images/dream/avatar-dream.jpg",
   github: "https://github.com/Li-Guijiang",
-  dreamAiUrl: "https://liguijiang.com/",
+  dreamAiUrl: "/ai/",
   qq: "599575094",
   wechat: "BlueArchive46BA",
   joinedGithub: "2025 年 8 月",
@@ -38,11 +38,11 @@ export const developer = {
   intro: [
     "一名还在路上的全栈开发者。喜欢把一个模糊的念头，一点点变成能被打开、被使用、被记住的东西。",
     "从 Python 自动化、视觉检测，到 Spring / FastAPI 后端、Next.js 全栈，再到三维重建与 AI 应用，我习惯边做边学，把每个项目、每次需求都当成一次真实的练习。",
-    "Dream Space 是我长期维护的个人空间：把作品、记录和正在做的事放在同一个地方，也把 DreamAI、Skyline Express 与 3DGS 学院实景串成一条清晰的线。",
+    "这个专属站点是我长期维护的个人空间：把作品、记录和正在做的事放在同一个地方，也把 DreamAI、Skyline Express 与 3DGS 学院实景串成一条清晰的线。",
   ],
   now: [
     "持续打磨 DreamAI 与 LGJ 统一站",
-    "为 Dream Space 做体验与性能优化",
+    "为这个专属站点做体验与性能优化",
     "探索 AI 应用与 3D 场景的结合",
     "整理 Skyline Express 与 3DGS 学院实景项目",
   ],
@@ -71,7 +71,7 @@ export const developer = {
   projects: [
     {
       name: "LGJ",
-      desc: "liguijiang.com 的统一站工程：DreamAI 主站 + Dream Space 个人空间 + Skyline Express 展示入口。",
+      desc: "liguijiang.com 的统一站工程：根路径是恢复原版设计的个人空间，DreamAI 同域在 /ai，Skyline Express 与 3DGS 学院作为体验接入。",
       lang: "TypeScript",
       stars: 1,
       forks: 0,
@@ -103,7 +103,7 @@ export const developer = {
     },
     {
       name: "Dream-Space",
-      desc: "Dream Space 的开源雏形：一个持续生长的个人数字空间实验。",
+      desc: "Dream-Space 的开源雏形：一个持续生长的个人数字空间实验。",
       lang: "TypeScript",
       stars: 2,
       forks: 0,
@@ -143,7 +143,7 @@ export const developer = {
     },
   ] as DevProject[],
   siteTech: [
-    "Next.js 16（App Router）+ React 19 + TypeScript，整站挂在 /dream 子路径",
+    "Next.js 16（App Router）+ React 19 + TypeScript，整站就在根路径，DreamAI 挂在 /ai",
     "FastAPI + SQLModel + MySQL 提供留言、动态、相册与后台能力",
     "Nginx 反代 + PM2 守护，在 1.8 GB 小内存服务器上做低内存构建与部署",
     "照片墙支持相册管理、缩略图管线与一年不可变缓存",
@@ -157,6 +157,20 @@ export const developer = {
     { date: "2026.12.08", title: "LGJ 统一站启动", desc: "把 DreamAI、个人空间与作品入口收拢到 liguijiang.com。" },
     { date: "2026.12.12", title: "照片墙 2.0", desc: "相册式图库、缩略图管线、性能与缓存重构。" },
     { date: "2026.12.14", title: "开发者档案上线", desc: "上线开发者公告与档案，把正在做的事讲清楚。" },
-    { date: "2026.12.20", title: "Dream Space 新版上线", desc: "DreamAI 蓝青主题、/dream 子路径与 3D 学院实景完成重构。" },
+    { date: "2026.12.20", title: "回到根路径，恢复原版", desc: "恢复原来的版式、配色与动态壁纸；DreamAI 同域 /ai；头像换成新的 Dream 形象。" },
   ],
+};
+
+
+/** 首页横幅 / 开发者页 / 公告弹窗共用的「正在做的事」：DreamAI */
+export const gameProject = {
+  codename: "PROJECT DREAM-AI",
+  title: "DreamAI · 通用智能体",
+  note: "v1.5",
+  genre: "通用 AI 助手 · 对话 / 工作模式",
+  status: "已上线",
+  platform: "Web + Windows 桌面端",
+  features: ["流式对话与深度思考", "工作模式：先拆计划，再逐步执行", "语音输入、附件阅读与文档工作台", "Web 与 Windows 桌面端双端可用"],
+  description:
+    "DreamAI 是一个会思考、能协作的通用智能体：写作、编程、推理与创意，都可以从一句话开始。它在 liguijiang.com/ai，与这个专属站点共用同一个域名。",
 };

@@ -4,12 +4,12 @@
 
 ## 我在做什么
 
-- **DreamAI**：通用 AI 助手项目。围绕写作、编程、推理与创意场景，把对话、文档和工具调用放进同一个工作台——把想法交给 Dream，让每个灵感都有回响。
-- **LGJ**：`liguijiang.com` 的统一站工程。根路径留给 DreamAI，`/dream` 是现在的 Dream Space，Skyline Express 与 3DGS 学院实景作为独立体验接入同一套导航与内容体系。
-- **Skyline Express**：一座可以在浏览器里坐完全程的实时 3D 轻轨城市。3D 体验内容 1:1 保留自原作 Qiuzizhao，Dream Space 只负责展示入口、排版与镜像仓库，并保留完整署名。
-- **3DGS 学院实景**：其域 K2 手持扫描仪采集的 K2 信息学院 3 楼，10.5 小时建模、704 万个高斯点，把走廊、展厅与门洞外的庭院装进一次浏览器漫游。
+- **DreamAI**：通用 AI 助手项目。围绕写作、编程、推理与创意场景，把对话、文档和工具调用放进同一个工作台——把想法交给 Dream，让每个灵感都有回响。它现在就在同域的 `/ai`。
+- **LGJ**：`liguijiang.com` 的统一站工程。根路径是这个恢复原版设计的专属站点，DreamAI 在 `/ai`，Skyline Express 与 3DGS 学院实景作为同域体验接入同一套导航与内容体系。
+- **Skyline Express**：一座可以在浏览器里坐完全程的实时 3D 轻轨城市。3D 体验内容 1:1 保留自原作 Qiuzizhao，本站只负责展示入口、排版与镜像仓库，并保留完整署名。
+- **3DGS 学院实景**：用 K2 手持扫描仪采集的 K2 信息学院 3 楼，10.5 小时建模、704 万个高斯点，把走廊、展厅与门洞外的庭院装进一次浏览器漫游。
 
-## 为什么叫 Dream Space
+## 为什么叫 Dream
 
 Dream 是网名，也是做事时的一种提醒：先把想法认真想清楚，再让它落成一个能被打开的东西。
 
@@ -17,14 +17,14 @@ Dream 是网名，也是做事时的一种提醒：先把想法认真想清楚�
 
 ## 这个站点
 
-Dream Space 使用 **Next.js 16 + React 19 + TypeScript + Tailwind CSS 4 + Framer Motion** 构建，后端是 **FastAPI + SQLModel + MySQL**。前端保留玻璃拟态与轻动效，配色换成 DreamAI 的深蓝、青与靛蓝。
+这个专属站点使用 **Next.js 16 + React 19 + TypeScript + Tailwind CSS 4 + Framer Motion** 构建，后端是 **FastAPI + SQLModel + MySQL**。它保留了原来那套玻璃拟态、动态壁纸与轻动效，配色是最初的青蓝、紫与暖色点缀。
 
-站点里有文章、动态、相册、留言、项目、小说与收藏夹，也有 Skyline Express 的 3D 体验和可以自由走动的学院实景。它挂在 `liguijiang.com/dream`，与根路径的 DreamAI 共用同一个域名和一套长期维护的基础设施。
+站点里有文章、说说、相册、留言、项目、小说与收藏夹，也有 Skyline Express 的 3D 体验和可以自由走动的学院实景。它就在 `liguijiang.com` 根路径，与同域的 `/ai`（DreamAI）共用一套基础设施。
 
 ## 最近在做的事
 
 - 持续打磨 DreamAI 与 LGJ 统一站
-- 为 Dream Space 做体验、性能与移动端适配
+- 为这个专属站点做体验、性能与移动端适配
 - 整理 Skyline Express 与 3DGS 学院实景的展示方式
 - 继续在全栈、AI 应用与三维技术之间来回折腾
 

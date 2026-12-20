@@ -112,7 +112,7 @@ export default function PostComments({ postId }: { postId: number }) {
 
   function handleLogin() {
     sessionStorage.setItem("github_redirect", window.location.pathname);
-    window.location.href = "/dream/api/auth/github/login";
+    window.location.href = "/api/auth/github/login";
   }
 
   function handleLogout() {

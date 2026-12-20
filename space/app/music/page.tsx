@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, useMemo } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useMusic } from "@/components/providers/MusicProvider";
 
@@ -133,32 +132,8 @@ export default function MusicPage() {
     return (
       <div className="max-w-4xl mx-auto px-4 py-6 md:py-12">
         <MusicCard>
-          <div className="flex flex-col items-center justify-center gap-4 min-h-[240px] md:min-h-[320px] text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400/15 to-indigo-500/15 text-cyan-600 ring-1 ring-cyan-500/20 dark:text-cyan-300">
-              <svg className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.6">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
-              </svg>
-            </div>
-            <div>
-              <h1 className="text-lg font-bold text-slate-800 dark:text-white md:text-xl">音乐空间正在等一首歌</h1>
-              <p className="mx-auto mt-2 max-w-md text-xs leading-6 text-slate-500 dark:text-slate-400 md:text-sm">
-                Dream Space 暂时没有绑定歌单。先回到首页看看 DreamAI、Skyline Express 与学院实景，等下一张歌单准备好，这里会再亮起来。
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-2">
-              <Link
-                href="/"
-                className="inline-flex min-h-[40px] items-center rounded-full bg-gradient-to-r from-cyan-400 to-indigo-400 px-4 text-xs font-bold text-[#041a2e] shadow-lg shadow-cyan-500/15 transition-transform hover:-translate-y-0.5"
-              >
-                回到首页
-              </Link>
-              <Link
-                href="/skyline-express"
-                className="inline-flex min-h-[40px] items-center rounded-full border border-slate-300/60 bg-white/50 px-4 text-xs font-semibold text-slate-600 transition-colors hover:text-cyan-700 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:text-cyan-200"
-              >
-                去坐一趟 Skyline
-              </Link>
-            </div>
+          <div className="flex items-center justify-center h-40 md:h-64">
+            <div className="text-sm md:text-base text-slate-600 dark:text-slate-300 font-medium">暂无音乐，请在 siteConfig 中配置 cloudMusicIds</div>
           </div>
         </MusicCard>
       </div>

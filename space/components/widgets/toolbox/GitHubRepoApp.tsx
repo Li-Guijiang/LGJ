@@ -52,7 +52,7 @@ export default function GitHubRepoApp() {
     setError("");
     setResult(null);
     try {
-      const res = await fetch(`/dream/api/uapis?path=github/repo&repo=${encodeURIComponent(repo)}`);
+      const res = await fetch(`/api/uapis?path=github/repo&repo=${encodeURIComponent(repo)}`);
       const data = await res.json();
       if (!res.ok) {
         setError(data.message || "查询失败");

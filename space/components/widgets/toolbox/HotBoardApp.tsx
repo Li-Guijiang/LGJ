@@ -52,7 +52,7 @@ export default function HotBoardApp() {
     setError("");
     setResult(null);
     try {
-      const res = await fetch(`/dream/api/uapis?path=misc/hotboard&type=${type}`);
+      const res = await fetch(`/api/uapis?path=misc/hotboard&type=${type}`);
       const data = await res.json();
       if (!res.ok) {
         setError(data.message || "查询失败");

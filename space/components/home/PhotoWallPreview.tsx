@@ -13,7 +13,7 @@ interface Photo {
   thumb: string;
 }
 
-/** 首页照片墙轮播预览：优先展示「Skyline Express · 实机」，否则取第一个有照片的相册。 */
+/** 首页照片墙轮播预览：取第一个有照片的相册。 */
 export default function PhotoWallPreview() {
   const router = useRouter();
   const [photos, setPhotos] = useState<Photo[]>([]);
@@ -27,7 +27,6 @@ export default function PhotoWallPreview() {
     getAlbums()
       .then((albums) => {
         const target =
-          albums.find((a) => a.title === "Skyline Express · 实机") ||
           albums.find((a) => (a.photo_count ?? 0) > 0) ||
           albums[0];
         if (!target) return;
@@ -175,7 +174,7 @@ export default function PhotoWallPreview() {
                 setCurrentIndex(i);
               }}
               className={`h-1.5 rounded-full transition-all duration-500 ${
-                i === currentIndex ? "w-6 bg-cyan-300" : "w-2 bg-white/40 hover:bg-white/80"
+                i === currentIndex ? "w-6 bg-pink-400" : "w-2 bg-white/40 hover:bg-white/80"
               }`}
               aria-label={`切换到第 ${i + 1} 张照片`}
             />

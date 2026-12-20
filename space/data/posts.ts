@@ -9,7 +9,7 @@ export interface Post {
 }
 
 /**
- * Dream Space 文章内容母本（用于演示 / 初始化参考）。
+ * Dream 专属站点文章内容母本（用于演示 / 初始化参考）。
  * 线上文章正文由 FastAPI + MySQL 提供；这里保留与首页、归档和搜索一致的主题与封面。
  */
 export const postsData: Post[] = [
@@ -20,16 +20,16 @@ export const postsData: Post[] = [
     date: "2026-12-18",
     category: "项目",
     tags: ["DreamAI", "AI 助手", "开源"],
-    cover: "/dream/images/dream/dreamai-desktop.png",
+    cover: "/images/dream/dreamai-desktop.png",
   },
   {
     slug: "lgj-unified-site",
-    title: "LGJ 统一站：DreamAI 与 Dream Space 的一次合流",
-    description: "一个域名，三种打开方式：根路径的 DreamAI、/dream 的个人空间，以及一座可以漫游的 3D 城市。",
+    title: "LGJ 统一站：DreamAI 与专属站点的一次合流",
+    description: "一个域名，一次看全：根路径是恢复原版的个人空间，DreamAI 在同域 /ai，还有一座可以漫游的 3D 城市。",
     date: "2026-12-16",
     category: "项目",
     tags: ["LGJ", "Next.js", "个人空间"],
-    cover: "/dream/images/dream/skyline-park.webp",
+    cover: "/images/dream/skyline-park.webp",
   },
   {
     slug: "skyline-express-mobile",
@@ -38,7 +38,7 @@ export const postsData: Post[] = [
     date: "2026-12-15",
     category: "技术",
     tags: ["Skyline Express", "Three.js", "移动端"],
-    cover: "/dream/images/dream/skyline-cover.webp",
+    cover: "/images/dream/skyline-cover.webp",
   },
   {
     slug: "academy-3dgs-rebuild",
@@ -47,16 +47,16 @@ export const postsData: Post[] = [
     date: "2026-12-12",
     category: "技术",
     tags: ["3DGS", "三维重建", "学院"],
-    cover: "/dream/images/academy/cover.jpg",
+    cover: "/images/academy/cover.jpg",
   },
   {
     slug: "nextjs-subpath-deploy",
-    title: "把 Next.js 应用挂到 /dream 子路径：踩坑与清单",
-    description: "basePath、assetPrefix、静态资源与 Nginx 转发：一份从旧子路径迁移到 /dream 的工程量清单。",
+    title: "把站点迁回根路径，并让 DreamAI 同域上线：踩坑与清单",
+    description: "next.config、静态资源、Nginx 分流与缓存：一份从旧子路径迁回根路径、并让 DreamAI 同域上线的工程清单。",
     date: "2026-12-10",
     category: "技术",
     tags: ["Next.js", "部署", "Nginx"],
-    cover: "/dream/images/dream/skyline-sea.webp",
+    cover: "/images/dream/skyline-sea.webp",
   },
   {
     slug: "fullstack-notes-2026",
@@ -65,6 +65,6 @@ export const postsData: Post[] = [
     date: "2026-12-06",
     category: "随笔",
     tags: ["全栈", "备赛", "记录"],
-    cover: "/dream/images/dream/dreamai-desktop.png",
+    cover: "/images/dream/dreamai-desktop.png",
   },
 ];

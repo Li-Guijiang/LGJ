@@ -11,8 +11,8 @@ export interface Moment {
 export const momentsData: Moment[] = [
   {
     id: "1",
-    content: "Dream Space 新版本上线了。整站搬到 /dream，换上 DreamAI 的蓝青配色，导航里也多了回根站的入口。",
-    images: ["/dream/images/dream/dreamai-desktop.png", "/dream/images/dream/dreamai-og.png"],
+    content: "站点回到 liguijiang.com 根路径了。恢复了原来的版式、配色与动态壁纸，头像也换成了新的 Dream 形象；导航里多了 Dream AI。",
+    images: ["/images/dream/dreamai-desktop.png", "/images/dream/dreamai-og.png"],
     mood: "上线",
     likes: 12,
     created_at: "2026-12-20T15:20:00+08:00",
@@ -20,7 +20,7 @@ export const momentsData: Moment[] = [
   {
     id: "2",
     content: "DreamAI 的文档模式跑通了：从一句话需求到 Word / PDF，中间的计划、调用和结果都能在运行记录里看到。",
-    images: ["/dream/images/dream/dreamai-og.png"],
+    images: ["/images/dream/dreamai-og.png"],
     mood: "专注",
     likes: 9,
     created_at: "2026-12-18T22:40:00+08:00",
@@ -28,7 +28,7 @@ export const momentsData: Moment[] = [
   {
     id: "3",
     content: "给 Skyline Express 补了移动端体验。五分钟的旅程，想让手机用户也能完整坐完。",
-    images: ["/dream/images/dream/skyline-cover.webp", "/dream/images/dream/skyline-sea.webp"],
+    images: ["/images/dream/skyline-cover.webp", "/images/dream/skyline-sea.webp"],
     mood: "满足",
     likes: 8,
     created_at: "2026-12-15T19:10:00+08:00",
@@ -36,7 +36,7 @@ export const momentsData: Moment[] = [
   {
     id: "4",
     content: "重新检查了 K2 信息学院 3 楼的漫游路线，704 万个高斯点里，还是入口大厅的光最好看。",
-    images: ["/dream/images/academy/cover.jpg", "/dream/images/academy/01-hall.jpg"],
+    images: ["/images/academy/cover.jpg", "/images/academy/01-hall.jpg"],
     mood: "走走",
     likes: 10,
     created_at: "2026-12-12T16:30:00+08:00",
@@ -51,7 +51,7 @@ export const momentsData: Moment[] = [
   {
     id: "6",
     content: "本周复盘：DreamAI、Skyline、学院实景和阅读器，终于被放进同一张待办清单。先把最想做的做完，再谈完美。",
-    images: ["/dream/images/dream/skyline-park.webp"],
+    images: ["/images/dream/skyline-park.webp"],
     mood: "复盘",
     likes: 7,
     created_at: "2026-12-08T21:00:00+08:00",

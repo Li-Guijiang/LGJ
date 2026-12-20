@@ -119,7 +119,7 @@ export default function LatestChatterCarousel() {
     return (
       <div className="w-full h-full rounded-3xl bg-white/40 dark:bg-slate-800/50 backdrop-blur-md border border-white/40 dark:border-white/10 shadow-xl min-h-[160px] md:min-h-[220px] flex flex-col items-center justify-center gap-3 text-slate-400 dark:text-slate-500">
         <MessageSquare className="w-10 h-10 opacity-40" />
-        <span className="text-sm">暂无动态</span>
+        <span className="text-sm">暂无说说</span>
       </div>
     );
   }

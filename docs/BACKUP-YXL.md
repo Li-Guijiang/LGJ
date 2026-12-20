@@ -1,6 +1,6 @@
 # YXL 备份与下线记录 · BACKUP-YXL
 
-> 2026-12-20：YXL 站点（独立纪念站点，原地址 `liguijiang.com/yxl`）在完成**完整备份与恢复校验**后，已从服务器删除；旧地址 301 跳转到 `liguijiang.com/dream`。  
+> 2026-12-20：YXL 站点（独立纪念站点，原地址 `liguijiang.com/yxl`）在完成**完整备份与恢复校验**后，已从服务器删除；旧地址 301 跳转到 `liguijiang.com/`（上一版 `/` 也已 301 回根）。  
 > 备份保存在独立仓库 **[Li-Guijiang/YXL](https://github.com/Li-Guijiang/YXL)**（已设为 **private**，因为包含个人照片、留言、IP、数据库与密钥）。
 
 ## 1. 备份在哪里
@@ -66,10 +66,10 @@ ops/                         # Nginx 快照、PM2 描述、/root 下 64 个 YXL 
 2. `pm2 delete yxl-frontend yxl-backend yxl-wish`；
 3. `DROP DATABASE Dream-Space`；
 4. `rm -rf /www/wwwroot/yxl`；
-5. Nginx 中 `location /yxl` 与 `/yxl/*` 改为 **301 → `/dream`**（保留旧链接可用）；
+5. Nginx 中 `location /yxl` 与 `/yxl/*` 改为 **301 → `/`**（上一版 `/` 也 301 回根；保留旧链接可用）；
 6. 释放约 **4.4 GB**（删除后磁盘可用从 ~8.6 GB 回到 ~12 GB）。
 
-**没有搬走什么**：当前 `/dream` 站点不是从 YXL 数据库复制的，全部内容是本次为 Dream 重新写的（见 `backend/seed_dream.py`）；YXL 的个人照片、留言、AI 对话内容都不会出现在 Dream Space 中。旧 `main` 的 Node 版本代码也原样保留在 `main` 分支。
+**没有搬走什么**：当前 `/` 站点不是从 YXL 数据库复制的，全部内容是本次为 Dream 重新写的（见 `backend/seed_dream.py`）；YXL 的个人照片、留言、AI 对话内容都不会出现在 Dream 专属站点 中。旧 `main` 的 Node 版本代码也原样保留在 `main` 分支。
 
 ## 4. 如果要恢复 YXL
 
@@ -79,10 +79,10 @@ ops/                         # Nginx 快照、PM2 描述、/root 下 64 个 YXL 
 2. 按 `Kirameku-backend/.env` 重建 `www/wwwroot/yxl/Kirameku-backend`，建 venv、装 `requirements.txt`（或 `ops/pip-freeze.txt`）、启动 `uvicorn app.main:app --port 8000`。
 3. 前端重建：`Kirameku` 装依赖，按 RESTORE 的说明临时处理 `next/font/google` 后构建，`next start -p 3001 -H 127.0.0.1`（basePath 仍为 `/yxl`）。
 4. `wish`：`node server.js`（3002）。
-5. 用 `ops/nginx-liguijiang.com.conf.snapshot` 恢复 YXL 的 location 块（注意该快照早于 14:43 的 `/yxl → /dream` 改动；当前线上配置在 `LGJ/deploy/nginx/liguijiang.com.conf`）。
+5. 用 `ops/nginx-liguijiang.com.conf.snapshot` 恢复 YXL 的 location 块（注意该快照早于 14:43 的 `/yxl → /` 改动；当前线上配置在 `LGJ/deploy/nginx/liguijiang.com.conf`）。
 6. 管理员口令按 `RESTORE.md §11` 重置（bcrypt hash 无法反推明文）。
 
-> 恢复 YXL 会与当前 `/dream` 的路由/数据库安排冲突：先决定使用独立域名或独立端口；不要覆盖 `Dream-LGJ` 数据库。
+> 恢复 YXL 会与当前 `/` 的路由/数据库安排冲突：先决定使用独立域名或独立端口；不要覆盖 `Dream-LGJ` 数据库。
 
 ## 5. 一句话总结
 

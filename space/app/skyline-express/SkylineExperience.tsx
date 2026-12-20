@@ -33,7 +33,7 @@ import {
   Volume2,
 } from "lucide-react";
 
-const PLAY_URL = "/dream/skyline-express/play/?v=20261219c";
+const PLAY_URL = "/skyline-express/play/?v=20261219c";
 const ORIGINAL_SITE = "https://qiuzizhao.github.io/skyline-express/";
 const UPSTREAM_REPO = "https://github.com/Qiuzizhao/skyline-express";
 const MIRROR_REPO = "https://github.com/Li-Guijiang/skyline-express";
@@ -46,7 +46,7 @@ const STATIONS = [
     name: "跨海",
     subtitle: "出发 · 海湾大桥",
     desc: "列车沿海上弯桥驶向城市，天际线从云下展开。",
-    image: "/dream/skyline-express/sea.webp",
+    image: "/skyline-express/sea.webp",
     alt: "跨海大桥上的轻轨列车",
   },
   {
@@ -56,7 +56,7 @@ const STATIONS = [
     name: "车窗",
     subtitle: "城市 · 掠过站台",
     desc: "坐进车厢，看站台从窗边掠过。",
-    image: "/dream/skyline-express/cover.webp",
+    image: "/skyline-express/cover.webp",
     alt: "落日余晖下的城市与高架轻轨",
   },
   {
@@ -66,7 +66,7 @@ const STATIONS = [
     name: "公园",
     subtitle: "花树 · 玻璃花房",
     desc: "越过花树和玻璃花房，俯看沿线街区。",
-    image: "/dream/skyline-express/park.webp",
+    image: "/skyline-express/park.webp",
     alt: "樱花树与玻璃花房之间的高架轻轨",
   },
   {
@@ -76,7 +76,7 @@ const STATIONS = [
     name: "夜市",
     subtitle: "暮色 · 金鱼灯",
     desc: "暮色里，金鱼灯和街边的招牌陆续亮起。",
-    image: "/dream/skyline-express/market.webp",
+    image: "/skyline-express/market.webp",
     alt: "暮色中的街边夜市与轻轨",
   },
   {
@@ -86,7 +86,7 @@ const STATIONS = [
     name: "灯塔",
     subtitle: "河口 · 小岛",
     desc: "告别高楼，沿着河口与小岛回到外海。",
-    image: "/dream/skyline-express/lighthouse.webp",
+    image: "/skyline-express/lighthouse.webp",
     alt: "海岛、灯塔与驶向天际线的列车",
   },
 ];
@@ -316,7 +316,7 @@ export default function SkylineExperience() {
       {/* ================= Hero ================= */}
       <section className="relative flex min-h-[92vh] items-center overflow-hidden">
         <img
-          src="/dream/skyline-express/cover.webp"
+          src="/skyline-express/cover.webp"
           alt="驶向天际线 · 落日下的城市与高架轻轨"
           fetchPriority="high"
           decoding="async"
@@ -336,10 +336,10 @@ export default function SkylineExperience() {
           >
             <div className="flex flex-wrap items-center gap-2 text-[9px] font-bold tracking-[0.2em] sm:text-[10px]">
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[#ffd4a8]/40 bg-[#ffb27a]/15 px-2.5 py-1 text-[#ffd4a8]">
-                <Sparkles className="h-3 w-3" /> 3D EXPERIENCE
+                <Sparkles className="h-3 w-3" /> NEW ELEMENT
               </span>
               <span className="rounded-full border border-white/20 bg-white/5 px-2.5 py-1 text-white/70 backdrop-blur">
-                DREAM SPACE × SKYLINE EXPRESS
+                DREAM × SKYLINE EXPRESS
               </span>
               <span className="rounded-full border border-[#9fd7ee]/30 bg-[#38bdf8]/10 px-2.5 py-1 text-[#9fd7ee]">
                 3D · WEBGL 2
@@ -664,7 +664,7 @@ export default function SkylineExperience() {
                 <span>原作 · Qiuzizhao</span>
               </div>
               <p className="mt-2 text-[11px] leading-6 text-white/60 sm:text-xs">
-                3D 体验内容 1:1 保留自原作 <a className="text-[#9fd7ee] underline-offset-2 hover:underline" href={UPSTREAM_REPO} target="_blank" rel="noreferrer">Qiuzizhao/skyline-express</a>，未做任何修改；Dream Space 负责展示入口、排版与镜像仓库。原作仓库未附带 LICENSE，如原作者对搬运有异议，可随时联系下线。
+                3D 体验内容 1:1 保留自原作 <a className="text-[#9fd7ee] underline-offset-2 hover:underline" href={UPSTREAM_REPO} target="_blank" rel="noreferrer">Qiuzizhao/skyline-express</a>，未做任何修改；YXL 负责展示入口、排版与镜像仓库。原作仓库未附带 LICENSE，如原作者对搬运有异议，可随时联系下线。
               </p>
               <p className="mt-1 text-[10px] text-white/35">
                 画面截取自原作实机渲染 · 音乐《老人と海》ヨルシカ · 配乐与场景版权归原作者所有
@@ -701,11 +701,11 @@ export default function SkylineExperience() {
 
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-[10px] text-white/35">
             <span className="inline-flex items-center gap-1.5">
-              <TrainFront className="h-3.5 w-3.5" /> 驶向天际线 · Skyline Express — Dream Space 3D 体验
+              <TrainFront className="h-3.5 w-3.5" /> 驶向天际线 · Skyline Express — Dream 站点新元素
             </span>
             <div className="flex items-center gap-4">
               <Link href="/" className="inline-flex items-center gap-1 transition-colors hover:text-white/70">
-                <ArrowLeft className="h-3 w-3" /> 返回 Dream Space
+                <ArrowLeft className="h-3 w-3" /> 返回 Dream 首页
               </Link>
               <Link href="/projects" className="inline-flex items-center gap-1 transition-colors hover:text-white/70">
                 更多项目 <ArrowRight className="h-3 w-3" />
@@ -731,7 +731,7 @@ export default function SkylineExperience() {
               onClick={closePlayer}
               className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 text-[11px] font-medium text-white/85 transition-colors hover:bg-white/15"
             >
-              <ArrowLeft className="h-3.5 w-3.5" /> 返回 Dream Space
+              <ArrowLeft className="h-3.5 w-3.5" /> 返回 Dream
             </button>
             <div className="hidden items-center gap-2 text-[10px] tracking-[0.16em] text-white/65 sm:flex">
               <TrainFront className="h-3.5 w-3.5 text-[#ffb27a]" />
@@ -853,7 +853,7 @@ export default function SkylineExperience() {
                   onClick={closePlayer}
                   className="text-[11px] text-white/55 underline underline-offset-4"
                 >
-                  返回 Dream Space
+                  返回 Dream
                 </button>
               </div>
             )}
@@ -861,7 +861,7 @@ export default function SkylineExperience() {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden justify-center pb-1.5 sm:flex">
             {!mobileLite && (
               <span className="rounded-full bg-black/45 px-3 py-1 text-[9px] tracking-wider text-white/60 backdrop-blur">
-                自由探索：点左键锁定鼠标 · 再点 / Esc 解锁 · H 隐藏界面 / F 全屏 · 左上角返回 Dream Space
+                自由探索：点左键锁定鼠标 · 再点 / Esc 解锁 · H 隐藏界面 / F 全屏 · 左上角返回 Dream
               </span>
             )}
           </div>
@@ -1061,7 +1061,7 @@ function MobileCine({ onSwitch3D }: { onSwitch3D: () => void }) {
           <span className="text-[9px] text-white/40">左右滑动切换站点 · 秒开流畅</span>
         </div>
       </div>
-      <audio ref={audioRef} src="/dream/skyline-express/play/music.m4a" loop preload="none" />
+      <audio ref={audioRef} src="/skyline-express/play/music.m4a" loop preload="none" />
     </div>
   );
 }

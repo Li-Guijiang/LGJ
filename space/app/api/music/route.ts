@@ -177,7 +177,7 @@ export async function GET(req: NextRequest) {
             cover,
             src,
             lrcUrl: track.lyric_id
-              ? `/dream/api/music?lrc=${track.lyric_id}`
+              ? `/api/music?lrc=${track.lyric_id}`
               : "",
           },
         };

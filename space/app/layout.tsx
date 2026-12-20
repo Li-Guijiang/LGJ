@@ -38,55 +38,14 @@ const notoSerifSC = Noto_Serif_SC({
   weight: ["400", "700"],
 });
 
-const siteUrl = "https://liguijiang.com/dream";
-const shareImage = "/dream/images/dream/dreamai-og.png";
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://liguijiang.com"),
-  title: {
-    default: "Dream · 个人空间",
-    template: "%s · Dream Space",
-  },
+  title: siteConfig.title,
   description: siteConfig.bio,
-  applicationName: "Dream Space",
-  authors: [{ name: siteConfig.authorName, url: siteConfig.social.github }],
-  creator: siteConfig.authorName,
-  publisher: siteConfig.authorName,
-  keywords: ["李贵江", "Dream", "DreamAI", "LGJ", "AI", "全栈开发", "个人空间", "Skyline Express", "3DGS"],
   alternates: {
     types: {
-      "application/rss+xml": "https://liguijiang.com/dream/feed",
+      "application/rss+xml": "/feed",
     },
-  },
-  openGraph: {
-    type: "website",
-    locale: "zh_CN",
-    url: siteUrl,
-    siteName: "Dream Space",
-    title: "Dream · 个人空间",
-    description: siteConfig.bio,
-    images: [
-      {
-        url: shareImage,
-        width: 1200,
-        height: 630,
-        alt: "DreamAI · 把想法交给 Dream，让每个灵感都有回响",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Dream · 个人空间",
-    description: siteConfig.bio,
-    images: [shareImage],
-  },
-  icons: {
-    icon: "/dream/images/dream/dreamai-icon.png",
-    apple: "/dream/images/dream/dreamai-icon.png",
-  },
-  robots: {
-    index: true,
-    follow: true,
   },
 };
 
@@ -94,7 +53,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#06182f",
+  themeColor: "#04121f",
 };
 
 export default function RootLayout({

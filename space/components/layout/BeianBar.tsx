@@ -14,7 +14,7 @@ export default function BeianBar() {
 
   return (
     <footer className="relative z-30 w-full border-t border-slate-200/70 dark:border-slate-700/60 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md">
-      <div className="mx-auto max-w-6xl px-4 py-3 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+      <div className="mx-auto max-w-6xl px-4 py-3 flex flex-col sm:flex-row items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
         {icp?.name && (
           <a
             href={icp.link}
@@ -44,25 +44,16 @@ export default function BeianBar() {
           </a>
         )}
         <span className="hidden sm:inline text-slate-400 dark:text-slate-500">|</span>
-        <span className="text-slate-500 dark:text-slate-400">© 2026 Dream Space · 李贵江（Dream）</span>
-        <span className="hidden sm:inline text-slate-400 dark:text-slate-500">|</span>
-        <a
-          href={siteConfig.dreamAiUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-semibold text-cyan-700 transition-colors hover:text-indigo-600 dark:text-cyan-300 dark:hover:text-cyan-100"
-        >
-          Dream AI <span aria-hidden>↗</span>
-        </a>
+        <span className="text-slate-500 dark:text-slate-400">© 2026 Dream · 本站内容长期维护</span>
         <span className="hidden sm:inline text-slate-400 dark:text-slate-500">|</span>
         <Link
           href="/developer"
-          className="inline-flex items-center gap-1 text-slate-500 transition-colors hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-300"
+          className="inline-flex items-center gap-1 text-slate-500 transition-colors hover:text-[#B4623F] dark:text-slate-400 dark:hover:text-[#F0A97A]"
           title="认识本站开发者"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={developer.avatarMoe}
+            src="/images/dream/avatar-dream.jpg"
             alt=""
             className="h-4 w-4 rounded-full object-cover"
           />

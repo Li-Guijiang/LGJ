@@ -12,7 +12,7 @@ const RELOAD_KEY = "dream_auto_reload_at";
  */
 export default function CacheHealer() {
   useEffect(() => {
-    // 主站历史 Service Worker（scope=/）曾把 /dream 的接口与静态资源也缓存，
+    // 主站历史 Service Worker（scope=/）曾把 / 的接口与静态资源也缓存，
     // 这里主动注销并清空 Cache Storage，避免再被旧数据污染。
     if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
       navigator.serviceWorker

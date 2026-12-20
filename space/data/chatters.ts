@@ -10,10 +10,10 @@ export interface Chatter {
 export const chattersData: Chatter[] = [
   {
     slug: "dream-space-rebuilt",
-    title: "Dream Space 新版本上线了",
-    description: "整站搬到 /dream，换上 DreamAI 的蓝青配色，导航里也多了回根站的入口。旧页面终于可以安心归档了。",
+    title: "回到根路径，换了新的 Dream 形象",
+    description: "站点回到 liguijiang.com 根路径，恢复原来的版式、配色与动态壁纸；头像换成了新的 Dream 形象，导航里也多了 Dream AI 的入口。",
     date: "2026-12-20",
-    tags: ["Dream Space", "LGJ"],
+    tags: ["Dream", "LGJ"],
   },
   {
     slug: "dreamai-document-mode",
@@ -39,7 +39,7 @@ export const chattersData: Chatter[] = [
   {
     slug: "subpath-cleaning-day",
     title: "一次彻底的路径大扫除",
-    description: "把旧前缀、旧缓存和旧图片一起清掉，统一换成 /dream。做迁移最费时间的不是改代码，而是确认每个资源都还找得到。",
+    description: "把旧前缀、旧缓存和旧图片一起清掉，统一收回根路径。做迁移最费时间的不是改代码，而是确认每个资源都还找得到。",
     date: "2026-12-10",
     tags: ["工程", "部署"],
   },

@@ -35,7 +35,7 @@ export default function ProgrammerHistoryApp() {
 
   useEffect(() => {
     setLoading(true);
-    fetch("/dream/api/uapis?path=history/programmer/today")
+    fetch("/api/uapis?path=history/programmer/today")
       .then((res) => res.json().then((d) => ({ ok: res.ok, data: d })))
       .then(({ ok, data }) => {
         if (!ok) setError(data.message || "获取失败");

@@ -32,12 +32,12 @@ const STATS = [
 ];
 
 const GALLERY = [
-  { src: "/dream/images/academy/cover.jpg", caption: "玻璃幕墙 · 入口大厅", alt: "入口大厅与玻璃幕墙" },
-  { src: "/dream/images/academy/01-hall.jpg", caption: "长廊 · 学院文化墙", alt: "楼层长廊与学院文化墙" },
-  { src: "/dream/images/academy/02-gallery.jpg", caption: "信息学院 · 展示墙", alt: "信息学院展示墙" },
-  { src: "/dream/images/academy/03-light.jpg", caption: "门洞 · 院外绿意", alt: "门洞外的庭院绿植" },
-  { src: "/dream/images/academy/04-corridor.jpg", caption: "转角 · 安全出口", alt: "楼层转角与安全出口标识" },
-  { src: "/dream/images/academy/06-hall.jpg", caption: "光带 · 八角标识", alt: "大厅光带与八角形标识" },
+  { src: "/images/academy/cover.jpg", caption: "玻璃幕墙 · 入口大厅", alt: "入口大厅与玻璃幕墙" },
+  { src: "/images/academy/01-hall.jpg", caption: "长廊 · 学院文化墙", alt: "楼层长廊与学院文化墙" },
+  { src: "/images/academy/02-gallery.jpg", caption: "信息学院 · 展示墙", alt: "信息学院展示墙" },
+  { src: "/images/academy/03-light.jpg", caption: "门洞 · 院外绿意", alt: "门洞外的庭院绿植" },
+  { src: "/images/academy/04-corridor.jpg", caption: "转角 · 安全出口", alt: "楼层转角与安全出口标识" },
+  { src: "/images/academy/06-hall.jpg", caption: "光带 · 八角标识", alt: "大厅光带与八角形标识" },
 ];
 
 const FACTS = [
@@ -151,7 +151,7 @@ export default function AcademyPage() {
           {!entered && (
             <>
               <img
-                src="/dream/images/academy/cover.jpg"
+                src="/images/academy/cover.jpg"
                 alt="K2 信息学院 3 楼入口大厅"
                 className="absolute inset-0 w-full h-full object-cover"
                 width={1400}

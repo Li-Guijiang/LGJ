@@ -1,100 +1,97 @@
 # 架构 · ARCHITECTURE
 
-> 一个域名，两个前端，三个进程。本文说明 `liguijiang.com` 的请求如何到达各个服务，以及哪些东西应该放在哪里。
+> 一个域名，两套应用：根路径 `/` 是恢复原版视觉的 Dream 专属站点；`/ai` 是同域的 DreamAI。本文说明请求怎么走、东西放在哪。
 
 ## 1. 总览
 
 ```text
-                    ┌─────────────────────────────────────────────┐
-                    │              Nginx (443, SSL)               │
-                    │   /                         → static (root)   │
-                    │   /api/                     → 127.0.0.1:8010 │
-                    │   /dream                    → 127.0.0.1:3003 │
-                    │   /dream/api/               → 127.0.0.1:8001 │
-                    │   /dream/uploads/           → 127.0.0.1:8001 │
-                    │   /dream/admin/             → 127.0.0.1:8001 │
-                    │   /dream/images/            → alias (space)  │
-                    │   /dream/skyline-express/   → alias (space)  │
-                    │   /dream/_next/static/      → 127.0.0.1:3003 │
-                    │   /lgj/, /lsl/              → static sites   │
-                    │   /yxl, /yxl/*              → 301 /dream     │
-                    └───────────────┬───────────────┬─────────────┘
-                                    │               │
-                ┌───────────────────▼──┐     ┌──────▼────────────────────┐
-                │ DreamAI              │     │ Dream Space               │
-                │ /  static web/       │     │ Next.js 3003 (basePath /dream)
-                │ /api/ FastAPI 8010   │     │ FastAPI 8001 (/dream/api) │
-                │ systemd dreamai-web  │     │ MySQL Dream-LGJ           │
-                └──────────────────────┘     └───────────────────────────┘
+                           https://liguijiang.com
+                                    │
+                      ┌─────────────┴──────────────┐
+                      │            Nginx            │
+                      └──────┬──────────────┬──────┘
+                             │              │
+   /  /posts /projects ...   │              │   /ai/  /ai/api/  /assets/  /docs.html
+                             ▼              │              ▼
+   ┌────────────────────────────────┐       │   ┌──────────────────────────────┐
+   │ Dream 专属站点 · Next.js 16     │       │   │ DreamAI · /ai/              │
+   │ 127.0.0.1:3003 · 无 basePath    │       │   │ web/ai/index.html + assets   │
+   │ /api/ → 127.0.0.1:8001          │       │   │ /ai/api/ → 127.0.0.1:8010    │
+   │ /uploads/ /admin/ → 8001        │       │   │ systemd dreamai-web          │
+   └────────────────────────────────┘       │   └──────────────────────────────┘
+              │                             │
+              ├── /images/ /videos/ /live2d/ → alias space/public/
+              ├── /skyline-express/... → alias space/public/skyline-express/
+              ├── /lgj/, /lsl/ → 静态 sites
+              ├── /api/ → 8001（Dream 专属站点 FastAPI）
+              ├── /ai/api/ → 8010（DreamAI FastAPI）
+              ├── /dream, /dream/* → 301 /
+              └── /yxl, /yxl/* → 301 /
 ```
 
 | 进程 | 端口 | 托管 | cwd / 入口 |
 | --- | --- | --- | --- |
-| DreamAI FastAPI | `127.0.0.1:8010` | systemd `dreamai-web`（2 workers） | `/www/wwwroot/liguijiang.com` · `app.main:app` |
-| LGJ backend | `0.0.0.0:8001` | PM2 `lgj-backend` | `/www/wwwroot/lgj/backend` · `/www/wwwroot/lgj/venv/bin/python -m uvicorn app.main:app` |
-| LGJ frontend | `127.0.0.1:3003` | PM2 `lgj-frontend` | `/www/wwwroot/lgj/space` · `next start -p 3003 -H 127.0.0.1` |
+| Dream 专属站点（Next.js 16） | `127.0.0.1:3003` | PM2 `lgj-frontend` | `/www/wwwroot/lgj/space` · `next start -p 3003` |
+| Dream 专属站点 API（FastAPI） | `0.0.0.0:8001` | PM2 `lgj-backend` | `/www/wwwroot/lgj/backend` · `python -m uvicorn app.main:app` |
+| DreamAI（FastAPI） | `127.0.0.1:8010` | systemd `dreamai-web` | `/www/wwwroot/liguijiang.com` · `app.main:app`（2 workers） |
 
-静态目录与配置：
-
-- `/www/wwwroot/liguijiang.com/web` → `liguijiang.com/`（DreamAI 前端）
-- `/www/wwwroot/liguijiang.com/{lgj,lsl}` → `/lgj/`、`/lsl/`
-- `/www/wwwroot/liguijiang.com/{app,deploy,data,.env,.venv}` → DreamAI 后端
-- `/www/wwwroot/lgj/space` → Dream Space 构建产物 + `public/`
-- `/www/wwwroot/lgj/backend` → Dream Space FastAPI + `admin/dist` + `uploads`
-- `/www/wwwroot/lgj/venv` → Dream Space 后端 Python 依赖
-- Nginx vhost：`/www/server/panel/vhost/nginx/liguijiang.com.conf`（仓库快照 `deploy/nginx/liguijiang.com.conf`）
-
-## 2. 路由分流（Nginx 关键规则）
-
-`/` 是 DreamAI；`/dream` 是 Dream Space。冲突点在于，两边原本都叫 `/api/`，所以：
+## 2. 路由表
 
 | 路径 | 去向 | 说明 |
 | --- | --- | --- |
-| `/`、`/docs.html`、`/download.html`、`/changelog.html`、`/assets/` | 根静态目录 | DreamAI 前端 |
-| `/api/` | `127.0.0.1:8010` | DreamAI 的 SSE / 会话 / owner 接口（关闭代理缓冲） |
-| `/dream`、`/dream/…` | `127.0.0.1:3003` | Dream Space 页面（响应 `Cache-Control: no-store`） |
-| `/dream/api/music`、`/dream/api/uapis` | `127.0.0.1:3003` | Next.js Route Handlers（歌单 / 工具代理） |
-| `/dream/api/` | `127.0.0.1:8001/api/` | Dream Space FastAPI |
-| `/dream/uploads/` | `127.0.0.1:8001/uploads/` | 运行时上传（后台图片 / 留言头像） |
-| `/dream/admin/` | `127.0.0.1:8001/admin/` | 管理后台静态包 |
-| `/dream/images/`、`/dream/videos/` | `alias` 到 `space/public/` | 站点图集 / 视频，Nginx 直供 |
-| `/dream/skyline-express/play/` | `alias` 到 `space/public/…/play/` | Skyline 3D 体验 + `gzip_static` + 长缓存 |
-| `/dream/_next/static/` | `127.0.0.1:3003` | Next 哈希静态资源，`immutable` |
-| `/lgj/`、`/lsl/` | 静态目录 | 备赛站 / 工具站（保留独立 CSP） |
-| `/yxl`、`/yxl/*` | `301 → /dream` | 旧地址跳转（YXL 已备份并下线） |
+| `/`、`/posts`、`/moments`、`/photowall`、`/projects`、`/developer`、`/about`、`/academy`、`/skyline-express`、`/messages`、`/timeline`、`/music`、`/novel`、`/bookmark`、`/friends`、`/garden`、`/feed`、`/robots.txt`、`/sitemap.xml` | Next.js 3003 | 个人站页面（根路径、无 basePath） |
+| `/api/music`、`/api/uapis` | Next.js 3003 | Next Route Handlers（歌单、工具代理） |
+| `/api/` | FastAPI 8001 | 个人站 API：文章 / 说说 / 相册 / 留言 / 配置 / 访客 / 照片墙管理 / 上传 |
+| `/uploads/` | FastAPI 8001 | 运行时上传（图片） |
+| `/admin/` | FastAPI 8001 | Vue 管理后台（`backend/admin/dist`，路径与 API 前缀已改为 `/admin`、`/api`） |
+| `/images/`、`/videos/`、`/live2d/` | alias `space/public/` | 图集 / 动态壁纸 / 原版 Live2D 看板娘 |
+| `/skyline-express/play/` | alias `space/public/skyline-express/play/` | 3D 体验（`gzip_static`、7 天缓存、`frame-ancestors 'self'`） |
+| `/skyline-express/` | alias `space/public/skyline-express/` | 封面 / 贴图 / 配乐 |
+| `/_next/static/` | Next.js 3003 | 哈希静态资源，`immutable` 长缓存 |
+| `/ai/`、`/ai/index.html` | 静态 `web/ai/` | DreamAI 页面（资源 `/assets/…` 仍在根静态目录） |
+| `/ai/api/` | FastAPI 8010 `/api/` | DreamAI SSE / 会话 / 配置（关闭代理缓冲） |
+| `/assets/`、`/downloads/`、`/docs.html`、`/download.html`、`/changelog.html`、`/offline.html`、`/manifest.webmanifest`、`/sw.js` | 静态 `web/` | DreamAI 静态资源与说明页 |
+| `/lgj/`、`/lsl/` | 静态 `sites/` | 备赛站 / 刷题工具与实验平台（独立 CSP） |
+| `/index.html` | 301 → `/ai/` | 旧 DreamAI 入口 |
+| `/dream`、`/dream/*` | 301 → `/`（保留 query） | 上一版个人空间子路径旧链接 |
+| `/yxl`、`/yxl/*` | 301 → `/`（保留 query） | 旧 YXL 链接（YXL 已备份下线） |
 
-> **为什么要保留两个 API 前缀**：DreamAI 与 Dream Space 的接口不共享数据，`/api/` 与 `/dream/api/` 物理隔离最省心；Dream Space 前端 `siteConfig.apiBaseUrl = "/dream"`，所以所有请求自然落在 `/dream/api/…`。
+> 要点：**两个 API 前缀物理隔离**：`/api` 归个人站（8001），`/ai/api` 归 DreamAI（8010）。`/assets` 归 DreamAI 静态，个人站用 `/_next/static`，互不冲突。
 
-## 3. Dream Space 请求链路
+## 3. 个人站请求链路
 
-1. 浏览器加载 `https://liguijiang.com/dream`：Next.js（3003）服务端渲染首页；`app/page.tsx` 在服务器内部访问 `http://127.0.0.1:8001/api/{posts/count,chatters/count,albums}` 获取统计，再输出 HTML。
-2. 客户端组件挂在 `/dream` 下，通过 `fetch("/dream/api/…")` 访问 FastAPI（同源，无 CORS）。
-3. 图片：`/dream/images/...`（仓库内）由 Nginx alias；上传图 `/dream/uploads/...` 走 FastAPI 静态目录，Nginx 长缓存。
-4. 首页/文章/留言等写操作：后台登录 `/dream/admin/`（Vue 包，已把 API 前缀改写为 `/dream/api`），图片上传由 FastAPI 保存到 `uploads/` 并返回 `/dream/uploads/…` URL。
-5. `app/feed/route.ts` 生成 RSS 时本地请求 `127.0.0.1:8001` 的文章接口；`app/api/music/route.ts` 处理音乐歌单（当前歌单留空，页面显示占位）。
+1. 浏览器访问 `/`：Next.js（3003）服务端渲染；`app/page.tsx` 在服务器内部请求 `http://127.0.0.1:8001/api/{posts/count,chatters/count,albums}` 得到统计。
+2. 客户端组件通过同源 `/api/…`（`siteConfig.apiBaseUrl = ""`）访问 FastAPI 8001。
+3. 图片 `/images/...` 由 Nginx 直供 `space/public/images/`；上传图 `/uploads/...` 由 Nginx 反代到 8001（FastAPI 静态目录）。
+4. 后台 `/admin/` 是 Vue 包；登录调用 `/api/photo-admin/login`（bcrypt + session token，session 表 `photo_admin_session`）。
+5. `/feed` 是 Next Route Handler，服务端用 `127.0.0.1:8001` 拉文章生成 RSS；`/api/music` 走 Next，内部请求后端歌单接口（原歌单 `17943739323`）。
+6. SSE 无关个人站；DreamAI 的流式接口走 `/ai/api/chat`。
 
 ### 数据表（MySQL `Dream-LGJ`）
 
-`post`（6 篇）、`category`（4 类）、`tag` / `post_tag`、`comment`、`chatter`（8 条）、`chatter_comment`、`album`（3 个）、`photo`（14 张）、`message`（4 条）、`notice_message`（1 条）、`bookmark_category` / `bookmark_site`、`project`、`friend_link`、`site_config`（4 项）、`user`（1）、`visitor`、`photo_admin_session`。
+`post`（6）、`category`（4）、`tag` / `post_tag`、`comment`、`chatter`（8）、`chatter_comment`、`album`（3）、`photo`（14）、`message`（4）、`notice_message`（1）、`bookmark_category` / `bookmark_site`、`project`、`friend_link`、`site_config`（4）、`user`（1）、`visitor`、`photo_admin_session`。
 
-由 SQLModel 在 `app/models/` 定义、`init_db()` 建表；`backend/seed_dream.py` 负责内容种子（会清空这些内容表后重灌）。
+由 SQLModel 在 `app/models/` 定义，`init_db()` 建表（需先 `import app.models`）；`backend/seed_dream.py` 重置并灌入 Dream 内容。**旧 YXL 数据库 `Dream-Space` 已删除**，其 dump 在私有 YXL 备份仓库。
 
-## 4. DreamAI 根站
+## 4. DreamAI 根站（现 `/ai/`）
 
-- 前端：`web/index.html`（单页应用：欢迎屏 + 对话 + 设置 + 会话列表），`web/assets/{css,js,img,vendor}`。
-- 后端：`ai/app/`（FastAPI 8010，OpenAI 兼容 provider 适配、SSE 流式、owner 认证/额度）。
-- systemd：`dreamai-web.service`（`deploy/dreamai-web.service` 模板，部署时渲染为用户 `www` + 实际路径）。
-- 根站对个人空间的接入：顶部栏「个人空间」按钮、首屏 `DREAM SPACE` CTA、侧边栏「个人空间」链接，均指向 `/dream`；相关样式在 `web/assets/css/dream-space.css`。
+- 页面：`web/ai/index.html`（原 `web/index.html` 的搬家版本；品牌 `href` 与 `og:url` 指向 `/ai/`）。
+- API：`web/assets/js/app.js` 内 6 处 `/api/…` 已改为 `/ai/api/…`；`docs.html` 中 1 处引用同步修改。
+- 资源：`/assets/…` 仍在根（Nginx 静态），`/downloads/` 桌面安装包仍可下载，`/docs.html` 等文档页仍在根静态目录。
+- 回到个人站：顶部栏「个人空间」按钮、首屏 CTA `进入我的个人空间` → `/`。
+- 个人站访问 DreamAI：首页暖色横幅的 `和 Dream AI 聊聊`、导航栏 `Dream AI` 按钮 → `/ai/`。
+- systemd：`dreamai-web.service`（8010，2 workers）；部署说明见 `ai/README.md` 与 `ai/deploy/`。
 
 ## 5. 与 YXL 的关系
 
-- `/yxl` 原站（Next.js 3001 + FastAPI 8000 + wish 3002 + MySQL `Dream-Space`）已于 **2026-12-20** 完整备份后从服务器删除，旧地址 301 到 `/dream`。
-- 当前 Dream Space 是重新以 Dream 为主题的独立站点（新仓库目录 `space/` + `backend/` + 新数据库 `Dream-LGJ`）；没有复用 YXL 的个人照片、留言或数据库。
-- 原 YXL 快照与恢复手册在私有仓库 `Li-Guijiang/YXL` 的 `backup/full-site-2026-12-20` 分支，见 `docs/BACKUP-YXL.md`。
+- 根站 = **以原 YXL 版式为底**恢复出来的 Dream 专属站点；只替换了主人信息（名字、头像、内容、公告），版式 / 配色 / 动态壁纸 / 音乐 / Live2D / 组件全部保留。
+- 原 YXL 个人素材（`images/yxl`、`images/photos`、旧数据库）**不在** LGJ 与当前站点中。
+- YXL 完整快照在私有仓库 `Li-Guijiang/YXL` 的 `backup/full-site-2026-12-20` 分支；服务器旧 `/www/wwwroot/yxl` 与 `Dream-Space` 数据库已删除（释放约 4.4 GB），`/yxl` 目前 301 回根路径。
+- 详见 `docs/BACKUP-YXL.md`。
 
-## 6. 安全与缓存要点
+## 6. 安全与缓存
 
-- 页面 HTML 全部 `no-store`；`/dream/_next/static` 哈希资源 `immutable`；图集 7 天；Skyline play 7 天（带 `?v=` 版本号）。
-- CSP 分别按站点配置（Dream Space 需要 `'unsafe-inline'` 内联样式与 Next 水合脚本；Skyline iframe 单独 CSP `frame-ancestors 'self'`）。
-- `/dream/admin/` 有独立 CSP 与 `X-Frame-Options: DENY`；管理后台鉴权由 FastAPI（bcrypt + session token）负责。
-- 密钥只存在服务器：`/www/wwwroot/lgj/backend/.env`、`/www/wwwroot/liguijiang.com/.env`，本仓库只有 `.env.example`。
+- 页面 HTML `no-store`；`/_next/static` immutable；`/images`、`/videos`、`/live2d` 7 天；Skyline play 7 天（`?v=` 版本号）。
+- CSP：根 Next 与 `/admin/` 使用各自的宽松 CSP（Next 水合 / Vue 后台需要内联）；DreamAI 静态页沿用严格的默认 CSP（`/api/*` 对只有 `default-src 'self'`）；Skyline play 单独 CSP，`frame-ancestors 'self'`。
+- 密钥只存在服务器 `.env`（`/www/wwwroot/lgj/backend/.env`、`/www/wwwroot/liguijiang.com/.env`）；仓库仅 `.env.example`。
+- 旧 YXL 的备份仓库由于含个人资料与密钥，必须保持 private。

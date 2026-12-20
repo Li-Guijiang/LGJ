@@ -43,7 +43,7 @@ export default function TrackingApp() {
     try {
       const params = new URLSearchParams({ path: "misc/tracking/query", tracking_number: trackingNumber.trim() });
       if (phone.trim()) params.set("phone", phone.trim());
-      const res = await fetch(`/dream/api/uapis?${params.toString()}`);
+      const res = await fetch(`/api/uapis?${params.toString()}`);
       const data = await res.json();
       if (!res.ok) {
         setError(data.message || "查询失败");

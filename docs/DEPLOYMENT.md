@@ -1,62 +1,43 @@
 # 部署与更新 · DEPLOYMENT
 
-> 目标：一台 Linux 服务器上，一个 Nginx 站点即可提供 `liguijiang.com` 的全部内容。
-> 本文以当前线上路径为例（`/www/wwwroot/lgj`、`/www/wwwroot/liguijiang.com`），换机器时按需替换。
+> 现在的线上结构：`/` = Dream 专属站点（Next.js 3003，无 basePath）；`/ai` = DreamAI；`/api` = 个人站 FastAPI（8001）；`/ai/api` = DreamAI（8010）；`/admin`、`/uploads`、`/images`、`/videos`、`/live2d`、`/skyline-express` 均在根路径下。
 
-## 0. 依赖
+## 0. 依赖与目录
 
-- Node.js **20+**（当前线上 20.12）、npm
-- Python **3.11+**（当前线上 3.13）
-- MySQL 8、Nginx、PM2、systemd
-- 证书：`/www/server/nginx/conf/ssl/liguijiang.com.pem` + `.key`（按实际路径修改 Nginx）
+- Node.js 20+、Python 3.11+、MySQL 8、Nginx、PM2、systemd、SSL 证书
+- 代码目录：
+  - `/www/wwwroot/liguijiang.com/` — DreamAI：`web/`（静态）、`app/`（FastAPI）、`.venv/`、`.env`、`data/`
+  - `/www/wwwroot/liguijiang.com/{lgj,lsl}` — 备赛站 / 工具站
+  - `/www/wwwroot/lgj/space/` — Dream 专属站点 Next 构建 + `public/` + `node_modules` + `next.config.ts`
+  - `/www/wwwroot/lgj/backend/` — FastAPI + `admin/dist` + `uploads/` + `.env`
+  - `/www/wwwroot/lgj/venv/` — 后端 Python 依赖
+- MySQL：`Dream-LGJ`（用户 `Dream`）
 
-## 1. 目录布局
+## 1. 首次部署 / 从仓库恢复
 
-```text
-/www/wwwroot/liguijiang.com/
-├── web/                 # DreamAI 前端（仓库 web/）
-├── app/                 # DreamAI FastAPI（仓库 ai/app/）
-├── deploy/              # systemd 模板等（仓库 ai/deploy/）
-├── .venv/               # DreamAI Python 依赖
-├── .env                 # DreamAI 密钥（不入库）
-├── data/                # DreamAI 运行时数据（不入库）
-├── lgj/                 # 备赛站（仓库 sites/lgj/）
-└── lsl/                 # 工具站（仓库 sites/lsl/）
-
-/www/wwwroot/lgj/
-├── space/               # Dream Space Next.js 构建 + public + node_modules
-├── backend/             # Dream Space FastAPI + admin/dist + uploads
-└── venv/                # 后端 Python 依赖
-```
-
-MySQL：`Dream-LGJ`（用户 `Dream`，仅授予该库权限）。
-
-## 2. 首次部署 / 从仓库恢复
-
-### 2.1 DreamAI 根站
+### 1.1 DreamAI（`/ai`）
 
 ```bash
-# 静态前端
 mkdir -p /www/wwwroot/liguijiang.com/web
-rsync -a --delete web/ /www/wwwroot/liguijiang.com/web/
-#   ⚠ 若服务器 web/downloads/ 保留了桌面安装包，rsync 时排除它：
-#   rsync -a --exclude downloads/ web/ /www/wwwroot/liguijiang.com/web/
-
-# 后端
+# web/ 中 assets、docs.html、download.html、changelog.html、offline.html、manifest 等仍在根静态目录
+rsync -a --exclude downloads/ web/ /www/wwwroot/liguijiang.com/web/
+# 注意保留服务器上的 web/downloads/（610 MB 桌面安装包，不随仓库分发）
 rsync -a ai/app/ /www/wwwroot/liguijiang.com/app/
 cp ai/requirements.txt /www/wwwroot/liguijiang.com/requirements.txt
 cd /www/wwwroot/liguijiang.com
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-cp .env.example .env    # 填入 DREAMAI_* / provider keys
-# systemd 单元：参考 ai/deploy/dreamai-web.service，渲染路径与用户后安装
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+cp .env.example .env   # 填 DREAMAI_* / provider keys
+# 安装 systemd 单元（参考 ai/deploy/dreamai-web.service，端口 8010，2 workers）
 systemctl enable --now dreamai-web
-curl -s http://127.0.0.1:8010/   # 确认 8010 有响应
+curl -s http://127.0.0.1:8010/api/health
 ```
 
-> DreamAI 前端依赖 `/api/` 反代到 8010；Nginx 配置中该 location 必须保持 `proxy_buffering off`。
+**关键点**：
+- `web/ai/index.html` 为 `/ai/` 页面；`web/assets/js/app.js` 的 API 已指向 `/ai/api/`；`web/assets/`、`/docs.html`、`/download.html`、`/changelog.html` 仍在根静态。
+- Nginx 需有 `/ai/` 静态 alias、`/ai/api/` → 8010（`proxy_buffering off`）、`/assets/`、`/downloads/`、`/docs.html` 等静态 location（`deploy/nginx/liguijiang.com.conf` 已包含）。
+- 老 `/index.html` 已 redirect 到 `/ai/`；`/` 不再由 DreamAI 占用。
 
-### 2.2 Dream Space 后端
+### 1.2 Dream 专属站点后端
 
 ```bash
 mkdir -p /www/wwwroot/lgj/{backend,space,venv}
@@ -65,12 +46,10 @@ cd /www/wwwroot/lgj/backend
 python3 -m venv /www/wwwroot/lgj/venv
 /www/wwwroot/lgj/venv/bin/pip install -r requirements.txt
 cp .env.example .env
-# 编辑 .env：DATABASE_URL / SECRET_KEY / PHOTO_ADMIN_PASSWORD_HASH / CORS_ORIGINS
-#   bcrypt 哈希生成：
-#   /www/wwwroot/lgj/venv/bin/python -c "import bcrypt; print(bcrypt.hashpw(b'STRONG_PASSWORD', bcrypt.gensalt()).decode())"
+# .env: DATABASE_URL（Dream-LGJ）、SECRET_KEY、PHOTO_ADMIN_PASSWORD_HASH、CORS_ORIGINS...
 ```
 
-建库（MySQL root）：
+建库 + 初始化 + 灌内容：
 
 ```sql
 CREATE DATABASE IF NOT EXISTS `Dream-LGJ` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -79,115 +58,115 @@ GRANT ALL PRIVILEGES ON `Dream-LGJ`.* TO 'Dream'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
-初始化表 & 灌入 Dream 内容：
-
 ```bash
 cd /www/wwwroot/lgj/backend
 PYTHONPATH=. /www/wwwroot/lgj/venv/bin/python ../scripts/init-db.py
 PYTHONPATH=. /www/wwwroot/lgj/venv/bin/python seed_dream.py
-# 或直接：bash scripts/start-backend.sh
-```
-
-启动后端（PM2）：
-
-```bash
 pm2 start /www/wwwroot/lgj/venv/bin/python --name lgj-backend --cwd /www/wwwroot/lgj/backend \
   -- -m uvicorn app.main:app --host 0.0.0.0 --port 8001
-curl -s http://127.0.0.1:8001/api/health     # {"status":"ok"}
+curl -s http://127.0.0.1:8001/api/health   # {"status":"ok"}
 ```
 
-> **不要**用 `pm2 start uvicorn`（会走 node 解释器）；统一用 `python -m uvicorn`。`deploy/pm2.sh` 已封装。
-> 管理后台 `/dream/admin/` 的静态包在 `backend/admin/dist`（路径已改成 `/dream/admin` 与 `/dream/api`）。
+后台在 `/admin/`；Vue `dist` 已把 API / 资源前缀改成 `/api`、`/admin`。Nginx 的 `/admin/` → 8001、`/api/` → 8001、`/uploads/` → 8001。
 
-### 2.3 Dream Space 前端
-
-**方式 A · 本地构建 + 上传（线上当前方式，推荐）**
+### 1.3 Dream 专属站点前端（根路径）
 
 ```bash
-# 本地：Node 20+，装依赖
+# 本地 Node 20+
 cd space && npm ci
-# 在仓库根目录：UTF-8-safe 构建（会临时去掉 Google Fonts import 并还原 layout）
-python scripts/build-space.py
-# 产出 .tmp/lgj-next-final.tgz 与 .tmp/lgj-public.tgz
-
-# 上传
-scp .tmp/lgj-next-final.tgz .tmp/lgj-public.tgz root@SERVER:/root/
-
-# 服务器
-mkdir -p /www/wwwroot/lgj/space/.next /www/wwwroot/lgj/space/public
-# 首次需要源码里的 next.config.ts / package.json / node_modules：
-rsync -a --exclude node_modules --exclude .next space/ /www/wwwroot/lgj/space/
-cd /www/wwwroot/lgj/space && npm ci --omit=dev   # 首次安装；之后更新构建无需重装
-tar -xzf /root/lgj-next-final.tgz -C .next
-tar -xzf /root/lgj-public.tgz -C public
-# （可选）保持源码里的脚本/配置最新：再 rsync 一次 --exclude node_modules --exclude .next --exclude public
+cd ..
+python scripts/build-space.py      # UTF-8-safe；产出 .tmp/root-next.tgz
+# 首次同步源码与素材（含 public/ 的 live2d、videos、images、skyline-express）
+rsync -a --exclude node_modules --exclude .next --exclude '.nextbuild-*' space/ /www/wwwroot/lgj/space/
+cd /www/wwwroot/lgj/space && npm ci --omit=dev
+# 上传并解包
+scp .tmp/root-next.tgz root@SERVER:/root/
+ssh root@SERVER 'cd /www/wwwroot/lgj/space && rm -rf .next && mkdir .next && tar -xzf /root/root-next.tgz -C .next'
 pm2 start /www/wwwroot/lgj/space/node_modules/.bin/next --name lgj-frontend \
   --cwd /www/wwwroot/lgj/space -- start -p 3003 -H 127.0.0.1
-curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3003/dream
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3003/
 ```
 
-**方式 B · 服务器直接构建**（1.8 GB 内存机器易 OOM；不推荐，必要时加 swap / `NODE_OPTIONS=--max-old-space-size=2048`）
+**必须注意**：
+- `space/next.config.ts` 必须存在于服务器 `space/` 根目录（现在没有 basePath，但仍需此文件配置 `distDir`/rewrites）；`package.json` 同理。
+- 根路径部署：`basePath` 已移除；`siteConfig.apiBaseUrl = ""` → 请求 `/api`。
+- `public/` 里 `live2d`（213.9 MB）、`videos`、`images`（其中 `developer/avatar-*.jpg` 与 `dream/avatar-dream.jpg` 都是图三头像）、`skyline-express` 需随站上传；这些由 Nginx alias 直接提供。
+- `images/`、`videos/`、`live2d/`、`skyline-express/` 的 Nginx alias 直接指向 `space/public/…`。
 
-> 更新时保持 `NEXT_DIST_DIR` 指向新目录、构建后替换 `.next`，可避免半成品覆盖。
-> `next.config.ts` 里的 `basePath: "/dream"` 在 **`next start` 运行时**也会被读取 —— 服务器 `space/` 根目录必须有该文件，否则所有 `/dream` 请求会 404。
-
-### 2.4 Nginx
+### 1.4 Nginx
 
 ```bash
 cp deploy/nginx/liguijiang.com.conf /www/server/panel/vhost/nginx/liguijiang.com.conf
-# 按服务器实际调整 SSL 证书路径 / www 用户 / 日志路径
+# 按实际调整 SSL 路径 / 日志 / www 用户
 nginx -t && nginx -s reload
 ```
 
-配置中关键块：`/api/ → 8010`、`/dream → 3003`、`/dream/api/ → 8001`、`/dream/admin/ → 8001`、`/dream/images/` 与 `/dream/skyline-express/` 的 alias、`/yxl` 的 301、`/lgj/` 与 `/lsl/` 的静态块。
+关键 location（完整配置见 `deploy/nginx/liguijiang.com.conf`）：
 
-### 2.5 更新流程（日常）
+| location | 去向 |
+| --- | --- |
+| `/` | Next 3003（根路径页面） |
+| `/api/music`、`/api/uapis` | Next 3003 |
+| `/api/` | 8001 `/api/` |
+| `/uploads/` | 8001 `/uploads/` |
+| `/admin/` | 8001 `/admin/` |
+| `/images/`、`/videos/`、`/live2d/` | alias `space/public/…` |
+| `/skyline-express/play/`、`/skyline-express/` | alias `space/public/skyline-express/…`（play 有 `gzip_static`） |
+| `/_next/static/` | Next 3003，immutable |
+| `/ai/` | 静态 `web/`（`web/ai/index.html` 等） |
+| `/ai/api/` | 8010 `/api/`（SSE 不缓冲） |
+| `/assets/`、`/downloads/`、`/docs.html`、`/download.html`、`/changelog.html` | 静态 `web/` |
+| `/lgj/`、`/lsl/` | 静态 sites |
+| `/dream`、`/dream/*`、`/yxl`、`/yxl/*` | 301 / rewrite → `/` |
+
+### 1.5 更新流程
 
 ```bash
-# 改前端 → 本地 build → 上传 → 解包 → 重启
+# 前端：本地改 → 构建 → 上传 → 解包 → 重启；改 public 时上传素材包
 python scripts/build-space.py
-scp .tmp/lgj-next-final.tgz .tmp/lgj-public.tgz root@SERVER:/root/
-ssh root@SERVER 'bash /path/to/LGJ/scripts/deploy-space.sh'
+scp .tmp/root-next.tgz root@SERVER:/root/
+ssh root@SERVER 'cd /www/wwwroot/lgj/space && rm -rf .next && mkdir .next && tar -xzf /root/root-next.tgz -C .next && pm2 restart lgj-frontend'
+# 仅改 public（图片 / Live2D / 视频 / Skyline 贴图）
+tar -czf .tmp/root-public-add.tar.gz -C space/public images videos live2d skyline-express
+scp .tmp/root-public-add.tar.gz root@SERVER:/root/
+ssh root@SERVER 'tar -xzf /root/root-public-add.tar.gz -C /www/wwwroot/lgj/space/public'
 
-# 仅改 public（图片 / Skyline 贴图 / play html）
-tar -czf .tmp/lgj-public.tgz -C space/public .
-scp .tmp/lgj-public.tgz root@SERVER:/root/
-ssh root@SERVER 'cd /www/wwwroot/lgj/space && rm -rf public && mkdir public && tar -xzf /root/lgj-public.tgz -C public'
-
-# 改后端
-rsync ... backend/app/ → /www/wwwroot/lgj/backend/app/
-pm2 restart lgj-backend
-
-# 改 Nginx
+# 后端
+rsync ... backend/app/ → /www/wwwroot/lgj/backend/app/ && pm2 restart lgj-backend
+# Nginx
 nginx -t && nginx -s reload
 ```
 
-**缓存注意**：`space/public/skyline-express/play/index.html` 走 7 天缓存，改动后要同步升 `SkylineExperience.tsx` 里的 `PLAY_URL` 版本号（`?v=YYYYMMDD…`）并重新构建；`lgj-space` 中 `public/skyline-express/play/` 内的 `index.html` 与 `index.html.gz` 必须保持内容一致（`gzip -9 -c index.html > index.html.gz`）。
+**缓存**：`space/public/skyline-express/play/index.html` 走 7 天缓存；改动它后要升 `SkylineExperience.tsx` 里的 `PLAY_URL` 版本号（`?v=…`）并重编；`index.html` 与 `index.html.gz` 必须一致（`gzip -9 -c index.html > index.html.gz`）。页面 HTML 为 `no-store`；`public/images/...` 默认 7 天。
 
-## 3. 验证清单
+## 2. 验证清单
 
 ```bash
-curl -sI https://liguijiang.com/ | head -1                        # 200
-curl -sI https://liguijiang.com/dream | head -1                    # 200
-curl -s https://liguijiang.com/dream/api/health                    # {"status":"ok"}
-curl -s https://liguijiang.com/dream/api/site-config               # Dream · 个人空间
-curl -s https://liguijiang.com/dream/api/posts?status=published | head -c 200
-curl -sI https://liguijiang.com/dream/skyline-express/play/ | head -1   # 200
-curl -sI https://liguijiang.com/yxl | grep -i location            # 301 → /dream
+curl -s https://liguijiang.com/ | grep -o '<title>[^<]*'                  # Dream · 专属站点
+curl -s https://liguijiang.com/ai/ | grep -o '<title>[^<]*'               # Dream AI
+curl -s https://liguijiang.com/api/health                                  # {"status":"ok"}
+curl -s https://liguijiang.com/ai/api/config | head -c 120                 # DreamAI config
+curl -s https://liguijiang.com/api/site-config
+curl -sI https://liguijiang.com/images/dream/avatar-dream.jpg | head -1   # 200
+curl -sI https://liguijiang.com/live2d/jsdelivr/random/autoload.js | head -1
+curl -sI https://liguijiang.com/videos/bg1.mp4 | head -1
+curl -sI https://liguijiang.com/skyline-express/play/ | head -1
+curl -sI https://liguijiang.com/dream | grep -i location                 # 301 → /
+curl -sI https://liguijiang.com/yxl | grep -i location                  # 301 → /
 ```
 
-页面：`/dream`、`/dream/posts`、`/dream/projects`、`/dream/photowall`、`/dream/academy`、`/dream/skyline-express`、`/dream/developer`、`/dream/about`、`/dream/messages`、`/dream/moments`、`/dream/timeline`、`/dream/music`、`/dream/novel`、`/dream/bookmark`、`/dream/friends`、`/dream/garden`、`/dream/feed`、`/dream/admin/`。
+页面：`/`、`/posts`、`/moments`、`/photowall`、`/projects`、`/developer`、`/about`、`/academy`、`/skyline-express`、`/messages`、`/timeline`、`/music`、`/novel`、`/bookmark`、`/friends`、`/garden`、`/feed`、`/admin/`、`/ai/`、`/docs.html`、`/download.html`、`/lgj/`、`/lsl/`。
 
-## 4. 回滚
+## 3. 回滚
 
-- 前端：每次构建产物保留在 `space/.nextbuild-lgj-final-*`，或发布前备份 `space/.next`；替换回旧目录并 `pm2 restart lgj-frontend`。
-- Nginx：改动前备份到 `/root/*.conf.bak-*`；`nginx -t` 失败时恢复后 reload。
-- 数据库：`mysqldump --single-transaction Dream-LGJ | gzip > backup.sql.gz` 后再执行 `seed_dream.py` 等破坏性操作。
-- DreamAI：`ai/` + `web/` 是稳定版本；升级前同样备份 `.env` 与 `data/`。
+- 前端：保留 `space/.next-dream-bak`（上一版构建）或重新构建；换回 `.next` 并 `pm2 restart lgj-frontend`。
+- Nginx：改动前备份 `/root/liguijiang.com.conf.before-root-20261220`；`nginx -t` 失败时恢复再 reload。
+- DreamAI：`/root/dreamai-web-before-ai-20261220.tgz` 是移动到 `/ai` 之前的 `web/` 快照（不含 downloads）。
+- 数据库：`mysqldump --single-transaction Dream-LGJ | gzip > backup.sql.gz`；`seed_dream.py` 是破坏性重灌（会重置内容表，不清 visitor / session）。
+- YXL 旧站恢复见私有仓库的 `RESTORE.md`；当前 `/dream`、`/yxl` 均已 301。
 
-## 5. 备注
+## 4. 备注
 
-- `scripts/build-space.py` 的字体处理是**临时**的：`next/font/google` 在无外网构建机上会失败，脚本只在构建时删掉 import 并改 className，`finally` 里逐字节还原并校验 SHA-256。
-- 生产 `NEXT_PUBLIC_API_URL` 未设置；`app/page.tsx` 服务端取统计时硬编码 `http://127.0.0.1:8001`（见源码），`app/feed/route.ts`、`app/api/music/route.ts` 同样指向 `127.0.0.1:8001`。若改端口，请一并修改。
-- `backend/uploads/` 上线后由后台写入；仓库只保留 `.gitkeep`。
-- 管理员账号/口令、数据库密码、`SECRET_KEY` 只在服务器 `.env`；初始口令仅由站长本人保存，建议首次登录后在 `.env` 更新 `PHOTO_ADMIN_PASSWORD_HASH` 并 `pm2 restart lgj-backend`。
+- `scripts/build-space.py` 在构建时临时删除 `next/font/google` import（构建机访问 Google Fonts 失败）并在 `finally` 还原 `app/layout.tsx`（SHA-256 校验）；这是构建机网络妥协，不是线上字体方案。
+- 根路径下 Next 不使用 `NEXT_PUBLIC_API_URL`：`app/page.tsx` 服务端统计硬编码 `http://127.0.0.1:8001`；`app/feed/route.ts`、`app/api/music/route.ts` 同样指向 8001。DreamAI 静态 app.js 的 API base 为 `/ai/api/`。
+- 管理后台账号 / 密码、DB 密码、`SECRET_KEY` 只在服务器 `.env`。首次部署后请改 `PHOTO_ADMIN_PASSWORD_HASH` 并 `pm2 restart lgj-backend`。

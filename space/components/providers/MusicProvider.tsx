@@ -5,19 +5,20 @@ import { siteConfig } from "@/siteConfig";
 
 /**
  * 音乐卡片旁的短句池。
- * 本地固定文案，围绕开发、AI 与长期主义，不依赖外部接口。
+ * 原本调用 uapis 的随机短句接口，返回内容不可控，出现过消极或戏谑的句子，
+ * 与站点的温暖定位不符；改为本地固定文案，同时去掉一处外部依赖。
  */
 const SAYINGS: string[] = [
-  "把今天的想法，写成明天的起点。",
-  "先让代码跑起来，再去追更亮的星。",
-  "一首歌的时间，刚好够整理一下思路。",
+  "今天也辛苦了，先把耳机戴上。",
+  "音乐停下之前，不用急着回答任何问题。",
+  "有些心情写在歌里，比说出来更清楚。",
   "慢慢来，比较快。",
-  "把问题拆小，把步子放稳。",
-  "专注眼前这一行，下一行就会清楚。",
-  "认真做过的事，都会留下回声。",
-  "今天的进度，是明天从容的底气。",
+  "允许自己走慢一点，路一直都在。",
+  "把今天过好，就已经很了不起。",
+  "情绪来了就听一首，走了再看书。",
+  "认真生活的人，值得被温柔以待。",
   "喜欢的事不必做得完美，先做得开心。",
-  "把想法交给 Dream，让每个灵感都有回响。",
+  "愿你今天遇见的都是善意。",
 ];
 
 function parseLrc(lrcText: string) {
@@ -55,7 +56,7 @@ type PlayMode = "loop" | "single" | "random";
 function toStreamUrl(src: string) {
   if (!src) return "";
   if (!/^https?:\/\//i.test(src)) return src;
-  return `/dream/api/music/stream?url=${encodeURIComponent(src)}`;
+  return `/api/music/stream?url=${encodeURIComponent(src)}`;
 }
 
 interface Song {
@@ -148,13 +149,8 @@ export function MusicProvider({ children }: { children: ReactNode }) {
       // 优先从 API 获取动态配置，回退到静态 siteConfig
       let playlistId = siteConfig.cloudMusicPlaylistId;
       let musicIds: string[] = siteConfig.cloudMusicIds as string[];
-
-      // Dream Space 默认不绑定歌单：静态配置为空时直接进入占位状态，
-      // 不再读取后端遗留配置，避免旧站歌单被重新带回页面。
-      if (!playlistId && !(musicIds?.length > 0)) return;
-
       try {
-        const configRes = await fetch("/dream/api/site-config");
+        const configRes = await fetch("/api/site-config");
         if (configRes.ok) {
           const config = await configRes.json();
           if (config.cloud_music_playlist_id) {
@@ -171,9 +167,9 @@ export function MusicProvider({ children }: { children: ReactNode }) {
 
       let apiUrl = "";
       if (playlistId) {
-        apiUrl = `/dream/api/music?id=${playlistId}`;
+        apiUrl = `/api/music?id=${playlistId}`;
       } else if (musicIds?.length > 0) {
-        apiUrl = `/dream/api/music?ids=${musicIds.join(",")}`;
+        apiUrl = `/api/music?ids=${musicIds.join(",")}`;
       }
 
       if (!apiUrl) return;
@@ -368,7 +364,7 @@ export function MusicProvider({ children }: { children: ReactNode }) {
 
     if (!retriedRef.current.has(song.id)) {
       retriedRef.current.add(song.id);
-      fetch(`/dream/api/music?ids=${encodeURIComponent(song.id)}`)
+      fetch(`/api/music?ids=${encodeURIComponent(song.id)}`)
         .then((r) => r.json())
         .then((d) => {
           const fresh = Array.isArray(d) ? (d[0] as { src?: string } | undefined) : undefined;

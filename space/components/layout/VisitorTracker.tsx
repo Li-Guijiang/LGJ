@@ -6,7 +6,7 @@ export default function VisitorTracker() {
   useEffect(() => {
     // 访客记录
     if (!sessionStorage.getItem("visitor_recorded")) {
-      fetch("/dream/api/visitors/record", {
+      fetch("/api/visitors/record", {
         method: "POST",
         headers: {
           "x-path": window.location.pathname,
@@ -20,7 +20,7 @@ export default function VisitorTracker() {
 
     // 获取地理位置，供看板娘欢迎语使用
     if (!sessionStorage.getItem("visitor_location")) {
-      fetch("/dream/api/visitors/location")
+      fetch("/api/visitors/location")
         .then((r) => r.json())
         .then((res) => {
           if (res.code === 0 && res.data && (res.data.city || res.data.region)) {

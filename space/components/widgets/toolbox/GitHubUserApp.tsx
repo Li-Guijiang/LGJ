@@ -100,7 +100,7 @@ export default function GitHubUserApp() {
         repos: "true",
         repos_limit: "6",
       });
-      const res = await fetch(`/dream/api/uapis?${params.toString()}`);
+      const res = await fetch(`/api/uapis?${params.toString()}`);
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || data.message || "查询失败");

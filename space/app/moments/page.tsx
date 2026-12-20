@@ -194,7 +194,7 @@ export default function MomentsPage() {
     } catch {}
   }
 
-  function handleLogin() { sessionStorage.setItem("github_redirect", window.location.pathname); window.location.href = "/dream/api/auth/github/login"; }
+  function handleLogin() { sessionStorage.setItem("github_redirect", window.location.pathname); window.location.href = "/api/auth/github/login"; }
   function handleLogout() { localStorage.removeItem("github_token"); localStorage.removeItem("github_user"); setUser(null); }
   function cancelReply() { setReplyTo(null); setCommentInput(""); }
 
@@ -262,7 +262,7 @@ export default function MomentsPage() {
         <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mb-6 md:mb-12">
           <div className="flex items-center gap-2 md:gap-3 mb-1 md:mb-2">
             <MessageSquare className="w-5 h-5 md:w-7 md:h-7 text-sky-500" />
-            <h1 className="text-xl md:text-3xl font-bold text-slate-800 dark:text-slate-100">动态</h1>
+            <h1 className="text-xl md:text-3xl font-bold text-slate-800 dark:text-slate-100">说说</h1>
           </div>
           <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 ml-7 md:ml-10">记录生活中的小确幸</p>
         </motion.div>
@@ -279,7 +279,7 @@ export default function MomentsPage() {
       <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mb-6 md:mb-12">
         <div className="flex items-center gap-2 md:gap-3 mb-1 md:mb-2">
           <MessageSquare className="w-5 h-5 md:w-7 md:h-7 text-sky-500" />
-          <h1 className="text-xl md:text-3xl font-bold text-slate-800 dark:text-slate-100">动态</h1>
+          <h1 className="text-xl md:text-3xl font-bold text-slate-800 dark:text-slate-100">说说</h1>
         </div>
         <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 ml-7 md:ml-10">记录生活中的小确幸</p>
       </motion.div>
@@ -294,7 +294,7 @@ export default function MomentsPage() {
       {!loading && moments.length === 0 && (
         <div className="text-center py-12 md:py-20 text-slate-400">
           <MessageSquare className="w-8 h-8 md:w-12 md:h-12 mx-auto mb-3 md:mb-4 opacity-40" />
-          <p className="text-sm md:text-base">暂无动态</p>
+          <p className="text-sm md:text-base">暂无说说</p>
         </div>
       )}
 
@@ -365,7 +365,7 @@ export default function MomentsPage() {
                         <div className="p-3 md:p-5">
                           <div className="flex items-center justify-between mb-2 md:mb-3">
                             <div className="flex items-center gap-1.5 md:gap-2">
-                 <Image src="/dream/images/dream/avatar-dream.jpg" alt="avatar" width={24} height={24} className="rounded-full object-cover md:w-7 md:h-7" />
+                              <Image src="/images/dream/avatar-dream.jpg" alt="avatar" width={24} height={24} className="rounded-full object-cover md:w-7 md:h-7" />
                               <span className="text-xs md:text-sm font-semibold text-slate-800 dark:text-slate-200">{siteConfig.authorName}</span>
                               <span className="text-[10px] md:text-xs text-slate-400">{relativeTime(moment.created_at)}</span>
                             </div>

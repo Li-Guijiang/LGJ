@@ -865,7 +865,7 @@ const STORE_USAGE = "dreamai.usage.v1";
       submit.textContent = "读取中…";
     }
     try {
-      const response = await fetch(`/api/read?url=${encodeURIComponent(url)}`, {
+      const response = await fetch(`/ai/api/read?url=${encodeURIComponent(url)}`, {
         headers: { Accept: "application/json" },
       });
       const data = await response.json().catch(() => ({}));
@@ -977,7 +977,7 @@ const STORE_USAGE = "dreamai.usage.v1";
     const serverBox = el("div", { class: "usage-server", text: "正在读取服务端统计…" });
     host.appendChild(serverBox);
     try {
-      const response = await fetch("/api/usage", { headers: { Accept: "application/json" } });
+      const response = await fetch("/ai/api/usage", { headers: { Accept: "application/json" } });
       const data = await response.json();
       serverBox.textContent = `服务端：累计 ${data.requests || 0} 次请求 · ${(data.completionTokens || 0)} 输出 tokens · 运行 ${Math.floor((data.uptime || 0) / 3600)} 小时`;
     } catch {
@@ -1572,7 +1572,7 @@ ${results.map((r, i) => `步骤 ${i + 1}（${steps[i].title}）：\n${r}`).join(
       effectiveSignal =
         signal && AbortSignal.any ? AbortSignal.any([signal, timer]) : signal || timer;
     }
-    const response = await fetch("/api/chat", {
+    const response = await fetch("/ai/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
       signal: effectiveSignal,
@@ -2831,7 +2831,7 @@ ${task}`;
     };
 
     try {
-      const response = await fetch("/api/chat", {
+      const response = await fetch("/ai/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
         body: JSON.stringify(payload),
@@ -4186,7 +4186,7 @@ ${task}`;
 
   async function loadConfig() {
     try {
-      const response = await fetch("/api/config", { headers: { Accept: "application/json" } });
+      const response = await fetch("/ai/api/config", { headers: { Accept: "application/json" } });
       if (!response.ok) throw new Error("config");
       state.config = await response.json();
       state.providers = Array.isArray(state.config.providers) ? state.config.providers : [];
@@ -4583,13 +4583,13 @@ ${task}`;
       if (!isMobile()) $("#input").focus({ preventScroll: true });
     });
 
-    fetch("/api/health", { headers: { Accept: "application/json" } }).catch(() => {});
+    fetch("/ai/api/health", { headers: { Accept: "application/json" } }).catch(() => {});
   }
 
   if ("serviceWorker" in navigator) {
     const local = ["localhost", "127.0.0.1"].includes(location.hostname);
     if (location.protocol === "https:" || local) {
-      /* Dream cache fix: 不再注册全局 Service Worker，避免污染 /dream 子站缓存 */ void 0;
+      /* YXL cache fix: 不再注册全局 Service Worker，避免污染 /yxl 子站缓存 */ void 0;
     }
   }
 

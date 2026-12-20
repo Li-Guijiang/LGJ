@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { siteConfig } from "@/siteConfig";
 
-const SESSION_KEY = "dream-welcome-shown";
+const SESSION_KEY = "welcome-shown";
 
 function getTimeGreeting() {
   const now = new Date();
@@ -92,25 +92,17 @@ export default function WelcomeScreen() {
 
             {/* 站名 */}
             <motion.div
-              className="flex flex-col items-center justify-center mb-4"
+              className="flex items-center justify-center space-x-1 mb-4"
               initial={{ opacity: 0, y: 20, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, scale: 1.1 }}
               transition={{ delay: 0.8, duration: 0.7, ease: "easeOut" }}
             >
-              <div className="flex items-baseline justify-center gap-2">
-                <span
-                  className="text-4xl md:text-5xl font-bold text-white tracking-tight"
-                  style={{ fontFamily: "'Noto Serif SC', serif" }}
-                >
-                  Dream
-                </span>
-                <span className="bg-gradient-to-r from-cyan-300 to-indigo-300 bg-clip-text text-2xl font-semibold tracking-[0.18em] text-transparent md:text-3xl">
-                  SPACE
-                </span>
-              </div>
-              <span className="mt-3 text-sm text-cyan-100/70 tracking-[0.35em]">
-                李贵江 · 个人空间
+              <span
+                className="text-4xl md:text-5xl font-bold text-white tracking-tight"
+                style={{ fontFamily: "'Noto Serif SC', serif" }}
+              >
+                Dream · 专属站点
               </span>
             </motion.div>
 
@@ -127,7 +119,7 @@ export default function WelcomeScreen() {
 
             {/* 装饰线 */}
             <motion.div
-              className="mx-auto mt-8 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"
+              className="mx-auto mt-8 h-px bg-gradient-to-r from-transparent via-sky-500/40 to-transparent"
               initial={{ width: 0, opacity: 0 }}
               animate={{ width: 160, opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}

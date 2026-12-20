@@ -13,7 +13,7 @@ const EXAMPLE_JSON = `{
   "version": "1.0",
   "features": [
     "文章系统",
-    "动态动态",
+    "说说动态",
     "相册管理",
     "留言评论"
   ],
