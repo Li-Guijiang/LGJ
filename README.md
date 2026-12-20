@@ -165,7 +165,7 @@ LGJ/
 - ✏️ 学院页：`Dream 的 3D 学院场景` → **3D 学院场景**；`3DGS 学院实景` 相关公开文案统一为「3D 学院场景」
 - ✏️ 真实姓名：**只在开发者档案页 `/developer` 保留「李贵江」**；首页、关于、个人卡片、文章、说说、留言、图片说明、项目、公告、DreamAI 页面与 AI 人格全部改成 **Dream / LiGuijiang**（AI 现在会回答“由 Dream 独立研发的 Dream AI”）
   - 首页个人卡片：`Dream @LiGuijiang`（原来显示“李贵江”）
-  - 管理后台登录名也从 `李贵江` 改成 **`Dream`**（密码不变，见服务器 `.env`）
+  - **管理员账号（照片墙登录弹窗 + `/admin/` 管理后台）统一为 `LGJ`**；密码只以 bcrypt 哈希形式保存在服务器 `.env` / 数据库，不写入仓库正文
   - DreamAI 页面作者署名、`OWNER_NAME` 人格配置同步为 Dream / LiGuijiang；私人主人档案不动
 
 **新增 DreamAI 存在感**

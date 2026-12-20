@@ -332,7 +332,7 @@ def main():
         for key, val in CONFIG.items():
             s.add(SiteConfig(key=key, value=json.dumps(val, ensure_ascii=False), description="", updated_at=NOW))
         # user
-        s.add(User(username="admin", hashed_password="$2b$12$S5Obrq.DZCLYjiVXZclEDuNbf8/FsCravQrTsrkHEM2eG.0sx3zrq",
+        s.add(User(username="LGJ", hashed_password="$2b$12$.Ip7KXkjSmL9zRPgsJBYReyh9iP1NTuzblCQT5/XdF3qe4G1tJeL2",
                    nickname="Dream", avatar=f"{IMG}/avatar-dream.jpg", email="", bio="Dream · 把想法做成能跑的东西", is_admin=True,
                    created_at=NOW, updated_at=NOW))
         s.commit()

@@ -63,7 +63,7 @@
 1. 浏览器访问 `/`：Next.js（3003）服务端渲染；`app/page.tsx` 在服务器内部请求 `http://127.0.0.1:8001/api/{posts/count,chatters/count,albums}` 得到统计。
 2. 客户端组件通过同源 `/api/…`（`siteConfig.apiBaseUrl = ""`）访问 FastAPI 8001。
 3. 图片 `/images/...` 由 Nginx 直供 `space/public/images/`；上传图 `/uploads/...` 由 Nginx 反代到 8001（FastAPI 静态目录）。
-4. 后台 `/admin/` 是 Vue 包；登录调用 `/api/photo-admin/login`（bcrypt + session token，session 表 `photo_admin_session`）。管理员登录名已由真实姓名改为 **`Dream`**（`PHOTO_ADMIN_USERNAME=Dream`），密码只在 `.env`。
+4. 后台 `/admin/` 是 Vue 包；登录调用 `/api/auth/login`（`user` 表，`username=LGJ`，bcrypt 哈希由 `seed_dream.py` 写入，JWT 由 `SECRET_KEY` 签名）；**照片墙管理员弹窗**另走 `/api/photo-admin/login`（`PHOTO_ADMIN_USERNAME=LGJ` + `PHOTO_ADMIN_PASSWORD_HASH`，session 表 `photo_admin_session`）。两处管理员账号现统一为 **`LGJ`**；密码只以 bcrypt 哈希存储。
 5. `/feed` 是 Next Route Handler，服务端用 `127.0.0.1:8001` 拉文章生成 RSS；`/api/music` 走 Next，内部请求后端歌单接口（原歌单 `17943739323`）。
 6. SSE 无关个人站；DreamAI 的流式接口走 `/ai/api/chat`。
 

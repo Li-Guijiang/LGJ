@@ -61,7 +61,7 @@ All routes below are proxied at `https://liguijiang.com/api/…`:
 | POST | `/api/upload` | image upload → `/uploads/…` |
 | GET | `/api/dashboard/*` | admin dashboard |
 
-The Vue admin at `/admin/` uses the same `/api` prefix. Login uses `PHOTO_ADMIN_USERNAME` (currently `Dream`) + password whose bcrypt hash is `PHOTO_ADMIN_PASSWORD_HASH` in `.env`; active sessions live in `photo_admin_session`.
+The Vue admin at `/admin/` uses the same `/api` prefix. `/admin/` login (`/api/auth/login`) validates the `user` table (`username=LGJ`, bcrypt hash seeded by `seed_dream.py`). The photo-wall admin modal (`/api/photo-admin/login`) uses `PHOTO_ADMIN_USERNAME` (currently `LGJ`) + `PHOTO_ADMIN_PASSWORD_HASH` in `.env`; active sessions live in `photo_admin_session`.
 
 ## Notes
 

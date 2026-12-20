@@ -170,6 +170,6 @@ curl -sI https://liguijiang.com/yxl | grep -i location                  # 301 �
 
 - `scripts/build-space.py` 在构建时临时删除 `next/font/google` import（构建机访问 Google Fonts 失败）并在 `finally` 还原 `app/layout.tsx`（SHA-256 校验）；这是构建机网络妥协，不是线上字体方案。
 - 根路径下 Next 不使用 `NEXT_PUBLIC_API_URL`：`app/page.tsx` 服务端统计硬编码 `http://127.0.0.1:8001`；`app/feed/route.ts`、`app/api/music/route.ts` 同样指向 8001。DreamAI 静态 app.js 的 API base 为 `/ai/api/`。
-- 管理后台账号 / 密码、DB 密码、`SECRET_KEY` 只在服务器 `.env`。首次部署后请改 `PHOTO_ADMIN_PASSWORD_HASH` 并 `pm2 restart lgj-backend`。管理员登录名是 **`Dream`**（`PHOTO_ADMIN_USERNAME`），不是真实姓名。
+- 管理后台账号 / 密码、DB 密码、`SECRET_KEY` 只在服务器 `.env`。首次部署后请改 `PHOTO_ADMIN_PASSWORD_HASH` 并 `pm2 restart lgj-backend`。管理员账号是 **`LGJ`**：照片墙弹窗用 `PHOTO_ADMIN_USERNAME=LGJ` + `PHOTO_ADMIN_PASSWORD_HASH`；`/admin/` 用 `user` 表（`username=LGJ`，`seed_dream.py` 写入 bcrypt 哈希）。
 - 真实姓名只出现在 `/developer` 开发者档案页（`space/data/developer.ts` 的 `name`）；其余公开处为 Dream / LiGuijiang。DreamAI 的 `ai/app/config.py` 中 `OWNER_NAME="Dream"`、`OWNER_NAME_LATIN="LiGuijiang"`。
 - 首页 DreamAI 主视觉 = `space/components/home/DeveloperSpotlight.tsx`；全站悬浮窗 = `space/components/widgets/DreamAIFloating.tsx`（在 `app/layout.tsx` 挂载），直接 `POST /ai/api/chat`（SSE）；无需额外 Nginx 路由（走 `/ai/api/`）。

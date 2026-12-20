@@ -47,5 +47,5 @@ python scripts/build-space.py
 ## Notes
 
 - Skyline Express keeps the original author credit ("1:1 原作 · Qiuzizhao") & Three.js MIT notice.
-- Admin console is `/admin/`; admin username is now **Dream** (not the real name); password only in server `.env`.
+- Admin console is `/admin/` and photo-wall admin uses the modal; both admin accounts are now **LGJ** (password only as bcrypt hashes in server `.env` / DB).
 - `data/*.ts` are fallback/demo content aligned with the seeded MySQL content (`scripts/seed-space.py`).
