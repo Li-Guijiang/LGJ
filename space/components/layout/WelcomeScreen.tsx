@@ -99,7 +99,7 @@ export default function WelcomeScreen() {
               transition={{ delay: 0.8, duration: 0.7, ease: "easeOut" }}
             >
               <span
-                className="text-4xl md:text-5xl font-bold text-white tracking-tight"
+                className="whitespace-nowrap text-[26px] leading-tight sm:text-4xl md:text-5xl font-bold text-white tracking-tight"
                 style={{ fontFamily: "'Noto Serif SC', serif" }}
               >
                 Dream Space · 梦境空间
