@@ -1,6 +1,13 @@
 # YXL 备份与下线记录 · BACKUP-YXL
 
-> 2026-12-20：YXL 站点（独立纪念站点，原地址 `liguijiang.com/yxl`）在完成**完整备份与恢复校验**后，已从服务器删除；旧地址 301 跳转到 `liguijiang.com/`（上一版 `/` 也已 301 回根）。  
+> **2026-12-20 晚 · 已按用户要求恢复上线**：`https://liguijiang.com/yxl` 现在就是杨小丽原站。
+> - `/www/wwwroot/yxl/{Kirameku,Kirameku-backend,wish}` 已从本仓库快照恢复；Next 构建 `.next`（本地重建，baseID `b4kHjw-IlY_5gjoTJd1-i`，`basePath=/yxl`）；`node_modules` 复用 `/www/wwwroot/lgj/space/node_modules`（依赖完全一致），Python venv 复用 `/www/wwwroot/lgj/venv`（Py 3.13.7，依赖齐全）。
+> - MySQL：`Dream-Space` 已重建并导入 `database/Dream-Space-2026-12-20.sql.gz` → **20 表 / 1,122 行**（3 文章、6 说说、3 相册 21 图、15 留言、1,018 访客、1 管理员）；`photo_admin_session` 46 条旧会话已清空。
+> - PM2：`yxl-frontend`（3001）、`yxl-backend`（8000）、`yxl-wish`（3002，`PORT=3002 BASE_PATH=/yxl/wish DATA_DIR=/www/wwwroot/yxl/wish/data`）均 online；`/yxl/api`、`/yxl/uploads`、`/yxl/admin`、`/yxl/wish`、YXL 素材 alias 已并入当前 Nginx。
+> - 原后台账号/口令仍为备份中的原值（`/yxl/admin/` 的 `user=admin`，照片墙管理员 `杨小丽`，均只有 bcrypt），未重置；如需要可按 `RESTORE.md §11` 重置。
+> - Dream Space（`/`、`/ai`、`/admin`、`/dream` 301、`/lgj`、`/lsl`）未受影响；Nginx 恢复前备份 `/root/liguijiang.com.conf.before-yxl-restore`。
+
+> 2026-12-20 下午：YXL 站点在完成**完整备份与恢复校验**后曾从服务器删除并 301 到 `liguijiang.com/`；**同日晚上已按用户要求原样恢复到 `/yxl`（见上方最新状态）**，以下为备份/删除过程记录。  
 > 备份保存在独立仓库 **[Li-Guijiang/YXL](https://github.com/Li-Guijiang/YXL)**（已设为 **private**，因为包含个人照片、留言、IP、数据库与密钥）。
 
 ## 1. 备份在哪里

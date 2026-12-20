@@ -117,7 +117,8 @@ nginx -t && nginx -s reload
 | `/ai/api/` | 8010 `/api/`（SSE 不缓冲） |
 | `/assets/`、`/downloads/`、`/docs.html`、`/download.html`、`/changelog.html` | 静态 `web/` |
 | `/lgj/`、`/lsl/` | 静态 sites |
-| `/dream`、`/dream/*`、`/yxl`、`/yxl/*` | 301 / rewrite → `/` |
+| `/dream`、`/dream/*` | 301 / rewrite → `/` |
+| `/yxl`、`/yxl/*` | 3001（杨小丽原站 Next；`/yxl/api` → 8000、`/yxl/wish` → 3002） |
 
 ### 1.5 更新流程
 
@@ -163,8 +164,9 @@ curl -sI https://liguijiang.com/yxl | grep -i location                  # 301 �
 - 前端：保留 `space/.next-dream-bak`（上一版构建）或重新构建；换回 `.next` 并 `pm2 restart lgj-frontend`。
 - Nginx：改动前备份 `/root/liguijiang.com.conf.before-root-20261220`；`nginx -t` 失败时恢复再 reload。
 - DreamAI：`/root/dreamai-web-before-ai-20261220.tgz` 是移动到 `/ai` 之前的 `web/` 快照（不含 downloads）。
+- YXL 原站：`/root/liguijiang.com.conf.before-yxl-restore` 是恢复 `/yxl` 前的 Nginx 备份；`/www/wwwroot/yxl` 为恢复后的源码/素材；`/www/wwwroot/yxl/Kirameku/.next` 来自本地 build `b4kHjw-IlY_5gjoTJd1-i`；DB 快照导入记录见 `docs/BACKUP-YXL.md`。
 - 数据库：`mysqldump --single-transaction Dream-LGJ | gzip > backup.sql.gz`；`seed_dream.py` 是破坏性重灌（会重置内容表，不清 visitor / session）。
-- YXL 旧站恢复见私有仓库的 `RESTORE.md`；当前 `/dream`、`/yxl` 均已 301。
+- YXL 旧站恢复见私有仓库的 `RESTORE.md`；**2026-12-20 晚已恢复至 `/yxl`**（`yxl-frontend` 3001 / `yxl-backend` 8000 / `yxl-wish` 3002；DB `Dream-Space` 20 表 / 1,122 行，旧管理员会话 46 条已清空）；`/dream` 仍 301。详见 `docs/BACKUP-YXL.md`。
 
 ## 4. 备注
 

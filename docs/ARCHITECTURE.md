@@ -26,7 +26,9 @@
               ├── /api/ → 8001（Dream Space（梦境空间） FastAPI）
               ├── /ai/api/ → 8010（DreamAI FastAPI）
               ├── /dream, /dream/* → 301 /
-              └── /yxl, /yxl/* → 301 /
+              ├── /yxl, /yxl/* → 127.0.0.1:3001（杨小丽原站 Next，basePath=/yxl）
+              ├── /yxl/api/ → 8000 · /yxl/uploads/ → 8000 · /yxl/admin/ → 8000
+              └── /yxl/wish/ → 3002 · /yxl/{images,videos,live2d,skyline-express}/ → YXL public
 ```
 
 | 进程 | 端口 | 托管 | cwd / 入口 |
@@ -34,6 +36,9 @@
 | Dream Space（梦境空间）（Next.js 16） | `127.0.0.1:3003` | PM2 `lgj-frontend` | `/www/wwwroot/lgj/space` · `next start -p 3003` |
 | Dream Space（梦境空间） API（FastAPI） | `0.0.0.0:8001` | PM2 `lgj-backend` | `/www/wwwroot/lgj/backend` · `python -m uvicorn app.main:app` |
 | DreamAI（FastAPI） | `127.0.0.1:8010` | systemd `dreamai-web` | `/www/wwwroot/liguijiang.com` · `app.main:app`（2 workers） |
+| **YXL 原站（Next.js 16）** | `127.0.0.1:3001` | PM2 `yxl-frontend` | `/www/wwwroot/yxl/Kirameku` · `next start -p 3001 -H 127.0.0.1` |
+| **YXL 原站 API（FastAPI）** | `0.0.0.0:8000` | PM2 `yxl-backend` | `/www/wwwroot/yxl/Kirameku-backend` · `uvicorn app.main:app` |
+| **YXL wish（Node）** | `0.0.0.0:3002` | PM2 `yxl-wish` | `/www/wwwroot/yxl/wish`（`PORT=3002 BASE_PATH=/yxl/wish DATA_DIR=…/wish/data`） |
 
 ## 2. 路由表
 
@@ -54,7 +59,12 @@
 | `/lgj/`、`/lsl/` | 静态 `sites/` | 备赛站 / 刷题工具与实验平台（独立 CSP） |
 | `/index.html` | 301 → `/ai/` | 旧 DreamAI 入口 |
 | `/dream`、`/dream/*` | 301 → `/`（保留 query） | 上一版个人空间子路径旧链接 |
-| `/yxl`、`/yxl/*` | 301 → `/`（保留 query） | 旧 YXL 链接（YXL 已备份下线） |
+| `/yxl`、`/yxl/*` | Next.js 3001（YXL 原站，basePath `/yxl`） | **杨小丽原站已于 2026-12-20 晚恢复**（文章 / 说说 / 照片墙 / 留言 / 学院 / 音乐 / wish / 原后台） |
+| `/yxl/api/music`、`/yxl/api/uapis` | YXL Next 3001 | YXL 自有 Route Handlers |
+| `/yxl/api/` | FastAPI 8000 | YXL 原后端（DB `Dream-Space`） |
+| `/yxl/uploads/`、`/yxl/admin/` | FastAPI 8000 | YXL 上传文件 / 原 Vue 后台 |
+| `/yxl/wish/` | Node 3002 | wish 许愿站（`BASE_PATH=/yxl/wish`） |
+| `/yxl/images/`（部分）、`/yxl/videos/`、`/yxl/live2d/`、`/yxl/skyline-express/` | YXL Next 3001 / alias `www/wwwroot/yxl/Kirameku/public/` | YXL 原素材（含她的照片、Live2D、Skyline） |
 
 > 要点：**两个 API 前缀物理隔离**：`/api` 归个人站（8001），`/ai/api` 归 DreamAI（8010）。`/assets` 归 DreamAI 静态，个人站用 `/_next/static`，互不冲突。
 
@@ -71,7 +81,9 @@
 
 `post`（6）、`category`（4）、`tag` / `post_tag`、`comment`、`chatter`（8）、`chatter_comment`、`album`（3）、`photo`（14）、`message`（4）、`notice_message`（1）、`bookmark_category` / `bookmark_site`、`project`、`friend_link`、`site_config`（4）、`user`（1）、`visitor`、`photo_admin_session`。
 
-由 SQLModel 在 `app/models/` 定义，`init_db()` 建表（需先 `import app.models`）；`backend/seed_dream.py` 重置并灌入 Dream 内容。**旧 YXL 数据库 `Dream-Space` 已删除**，其 dump 在私有 YXL 备份仓库。
+Dream Space 库：`Dream-LGJ`；由 SQLModel 在 `app/models/` 定义，`init_db()` 建表（需先 `import app.models`）；`backend/seed_dream.py` 重置并灌入 Dream 内容（2026-12-20 晚修复了留言自引用外键导致的 reset 失败）。
+
+**YXL 库 `Dream-Space` 已恢复**（2026-12-20 晚）：20 表 / 1,122 行（3 文章、6 说说、3 相册 21 图、15 留言、1,018 访客、1 管理员；46 条旧 `photo_admin_session` 已清空），dump 在私有 YXL 备份仓库。YXL 与 Dream Space 数据库/进程完全隔离。
 
 ## 4. DreamAI 根站（现 `/ai/`）
 
@@ -84,11 +96,12 @@
 
 ## 5. 与 YXL 的关系
 
-- 根站 = **以原 YXL 版式为底**恢复出来的 Dream Space（梦境空间）；只替换了主人信息（名字、头像、内容、公告），版式 / 配色 / 动态壁纸 / 音乐 / 组件全部保留。**原版 Live2D 看板娘已按用户要求整体移除**（`public/live2d/` 已从站点与仓库删除）。
+- 根站 = **以原 YXL 版式为底**恢复出来的 Dream Space（梦境空间）；只替换了主人信息（名字、头像、内容、公告），版式 / 配色 / 动态壁纸 / 音乐 / 组件全部保留。**Dream Space 上的原版 Live2D 看板娘已按用户要求整体移除**（`space/public/live2d/` 已删除）。
 - 品牌：Dream Space · 梦境空间；公开主人名：**Dream / LiGuijiang**；真实姓名 **李贵江只出现在开发者档案页 `/developer`**（开发者信息例外），其余页面 / 数据库内容 / DreamAI 页面与人格均为 Dream。
 - DreamAI 存在感：首页 `DeveloperSpotlight` 为深色 DreamAI 主视觉（快捷提问 + 输入框），`DreamAIFloating` 为全站右下角悬浮窗（SSE 直连 `/ai/api/chat`）；导航 Dream AI 为渐变高亮按钮。
-- 原 YXL 个人素材（`images/yxl`、`images/photos`、旧数据库）**不在** LGJ 与当前站点中。
-- YXL 完整快照在私有仓库 `Li-Guijiang/YXL` 的 `backup/full-site-2026-12-20` 分支；服务器旧 `/www/wwwroot/yxl` 与 `Dream-Space` 数据库已删除（释放约 4.4 GB），`/yxl` 目前 301 回根路径。
+- 原 YXL 个人素材（`images/yxl`、`images/photos`、旧数据库）**不在** LGJ 公开仓库与 Dream Space 根站中。
+- **2026-12-20 晚：按用户要求将杨小丽原站完整恢复到 `/yxl`**。源码/素材在 `/www/wwwroot/yxl`（Next 3001、FastAPI 8000、wish 3002），DB `Dream-Space` 导入自查证过的备份 dump（20 表 / 1,122 行，旧 `photo_admin_session` 已清空）；`/yxl` 不再 301。Dream Space 的 `/dream` 旧路径仍 301 回根。
+- YXL 完整快照仍在私有仓库 `Li-Guijiang/YXL` 的 `backup/full-site-2026-12-20` 分支；YXL 管理员（`/yxl/admin/` 的 `user=admin`，照片墙管理 `PHOTO_ADMIN_USERNAME=杨小丽`）的密码保持备份原值（bcrypt，无明文）；如需重置请按 `RESTORE.md §11`。
 - 详见 `docs/BACKUP-YXL.md`。
 
 ## 6. 安全与缓存
@@ -96,4 +109,4 @@
 - 页面 HTML `no-store`；`/_next/static` immutable；`/images`、`/videos` 7 天；Skyline play 7 天（`?v=` 版本号）。
 - CSP：根 Next 与 `/admin/` 使用各自的宽松 CSP（Next 水合 / Vue 后台需要内联）；DreamAI 静态页沿用严格的默认 CSP（`/api/*` 对只有 `default-src 'self'`）；Skyline play 单独 CSP，`frame-ancestors 'self'`。
 - 密钥只存在服务器 `.env`（`/www/wwwroot/lgj/backend/.env`、`/www/wwwroot/liguijiang.com/.env`）；仓库仅 `.env.example`。
-- 旧 YXL 的备份仓库由于含个人资料与密钥，必须保持 private。
+- 旧 YXL 的备份仓库由于含个人资料与密钥，必须保持 private；恢复后的 `/yxl` 也公开包含她的个人照片/留言，属于用户明确要求的原站恢复。

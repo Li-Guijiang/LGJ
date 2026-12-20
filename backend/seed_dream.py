@@ -277,6 +277,10 @@ CONFIG = {
 
 
 def reset(session):
+    # 先解除留言自引用外键，避免删除父留言时被回复引用
+    for row in session.exec(select(Message)).all():
+        row.parent_id = None
+    session.commit()
     for model in [Photo, Album, Post, Chatter, Message, NoticeMessage, Category, SiteConfig, User]:
         for row in session.exec(select(model)).all():
             session.delete(row)
@@ -332,7 +336,7 @@ def main():
         for key, val in CONFIG.items():
             s.add(SiteConfig(key=key, value=json.dumps(val, ensure_ascii=False), description="", updated_at=NOW))
         # user
-        s.add(User(username="LGJ", hashed_password="$2b$12$.Ip7KXkjSmL9zRPgsJBYReyh9iP1NTuzblCQT5/XdF3qe4G1tJeL2",
+        s.add(User(username="LGJ", hashed_password="$2b$12$3pQWT.b5dP76F7DW1sE5P.jQ2zuhzIj9jBFMV/EXXz8NxiueaEblq",
                    nickname="Dream", avatar=f"{IMG}/avatar-dream.jpg", email="", bio="Dream · 把想法做成能跑的东西", is_admin=True,
                    created_at=NOW, updated_at=NOW))
         s.commit()
