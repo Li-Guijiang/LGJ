@@ -1,0 +1,71 @@
+* { box-sizing: border-box; }
+
+/* ---- Dream Space entry on DreamAI root ---- */
+.dream-entry {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(129, 140, 248, 0.2));
+  border-color: rgba(125, 211, 252, 0.35);
+  color: #e4f6ff;
+}
+.dream-entry:hover {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.26), rgba(129, 140, 248, 0.3));
+  color: #fff;
+}
+
+.dream-space-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin: 18px 0 14px;
+  padding: 9px 16px 9px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  background: linear-gradient(120deg, rgba(14, 165, 233, 0.13), rgba(99, 102, 241, 0.18));
+  color: #e6f6ff;
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.2;
+  box-shadow: 0 12px 34px -20px rgba(56, 189, 248, 0.8);
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+  max-width: 100%;
+}
+.dream-space-cta:hover {
+  transform: translateY(-1px);
+  border-color: rgba(125, 211, 252, 0.62);
+  background: linear-gradient(120deg, rgba(14, 165, 233, 0.22), rgba(99, 102, 241, 0.28));
+  box-shadow: 0 16px 40px -18px rgba(56, 189, 248, 0.75);
+}
+.dream-space-cta__badge {
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  background: rgba(5, 16, 30, 0.55);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #7dd3fc;
+  white-space: nowrap;
+}
+.dream-space-cta__text { font-weight: 600; white-space: nowrap; }
+.dream-space-cta__sub { color: rgba(214, 240, 255, 0.55); font-size: 11px; white-space: nowrap; }
+.dream-space-cta__arrow { color: #7dd3fc; font-size: 15px; transition: transform 0.22s ease; }
+.dream-space-cta:hover .dream-space-cta__arrow { transform: translateX(3px); }
+
+@media (max-width: 720px) {
+  .dream-space-cta {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 18px;
+    gap: 7px 10px;
+    padding: 11px 14px;
+  }
+  .dream-space-cta__sub { display: none; }
+  .download-btn.dream-entry span { display: inline; }
+}
+
+
+/* sidebar: keep 5 links tidy on two lines instead of squeezing characters */
+.sidebar__links { flex-wrap: wrap; gap: 2px 3px; }
+.sidebar__links .dot-sep { display: none; }
+.sidebar__links a, .sidebar__links button { white-space: nowrap; }
+.sidebar__links a[href="/dream"] { color: #7dd3fc; font-weight: 600; }

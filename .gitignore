@@ -1,0 +1,30 @@
+# dependencies & build output
+node_modules/
+.next/
+.nextbuild-*/
+.next-old-*/
+.next2/
+*.tsbuildinfo
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# secrets & runtime data
+.env
+.env.*
+!.env.example
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# generated / heavy artifacts
+web/downloads/
+*.log
+.DS_Store
+Thumbs.db
+
+# local build scratch
+.tmp/
+dist/
