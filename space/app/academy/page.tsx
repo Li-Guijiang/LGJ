@@ -128,7 +128,7 @@ export default function AcademyPage() {
           </span>
           <div className="min-w-0">
             <h1 className="text-2xl md:text-3xl font-bold text-slate-800 dark:text-white tracking-tight">
-              Dream 的 3D 学院场景
+              3D 学院场景
             </h1>
             <p className="mt-1 text-xs md:text-sm text-slate-500 dark:text-slate-400">
               K2 信息学院 3 楼 · 三维实景漫游 · 2026 年 5 月采集
@@ -418,7 +418,7 @@ export default function AcademyPage() {
           </div>
         </div>
         <p className="mt-4 text-[11px] leading-5 text-slate-400 dark:text-slate-500">
-          三维实景数据源自其域实景（XGRIDS）公开分享页，本站仅作 Dream（李贵江）的 3D 学院实景展示；
+          三维实景数据源自其域实景（XGRIDS）公开分享页，本站仅作 Dream 的 3D 学院实景展示；
           题目与排版为本站原创，如有引用请保留出处。
         </p>
       </section>

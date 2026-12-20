@@ -1,6 +1,6 @@
-# Dream 专属站点 Backend
+# Dream Space（梦境空间） Backend
 
-FastAPI + SQLModel + MySQL backend for the Dream 专属站点 at [liguijiang.com](https://liguijiang.com).
+FastAPI + SQLModel + MySQL backend for the Dream Space（梦境空间） at [liguijiang.com](https://liguijiang.com).
 
 ## What is here
 
@@ -17,7 +17,7 @@ backend/
 │   ├── config.py            # .env driven settings
 │   └── database.py          # engine + init_db()
 ├── admin/                   # Vue 3 admin console source + prebuilt dist
-│   └── dist/                # already patched to /dream/admin and /api
+│   └── dist/                # already patched to /admin and /api
 ├── uploads/                 # runtime uploads (empty in repo; served at /uploads/)
 ├── seed_dream.py            # Dream content seed (posts / chatters / albums / messages / config)
 ├── requirements.txt
@@ -61,7 +61,7 @@ All routes below are proxied at `https://liguijiang.com/api/…`:
 | POST | `/api/upload` | image upload → `/uploads/…` |
 | GET | `/api/dashboard/*` | admin dashboard |
 
-The Vue admin at `/admin/` uses the same `/api` prefix. Login uses `PHOTO_ADMIN_USERNAME` + password whose bcrypt hash is `PHOTO_ADMIN_PASSWORD_HASH` in `.env`; active sessions live in `photo_admin_session`.
+The Vue admin at `/admin/` uses the same `/api` prefix. Login uses `PHOTO_ADMIN_USERNAME` (currently `Dream`) + password whose bcrypt hash is `PHOTO_ADMIN_PASSWORD_HASH` in `.env`; active sessions live in `photo_admin_session`.
 
 ## Notes
 

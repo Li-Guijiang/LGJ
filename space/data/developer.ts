@@ -38,13 +38,13 @@ export const developer = {
   intro: [
     "一名还在路上的全栈开发者。喜欢把一个模糊的念头，一点点变成能被打开、被使用、被记住的东西。",
     "从 Python 自动化、视觉检测，到 Spring / FastAPI 后端、Next.js 全栈，再到三维重建与 AI 应用，我习惯边做边学，把每个项目、每次需求都当成一次真实的练习。",
-    "这个专属站点是我长期维护的个人空间：把作品、记录和正在做的事放在同一个地方，也把 DreamAI、Skyline Express 与 3DGS 学院实景串成一条清晰的线。",
+    "Dream Space 是我长期维护的个人空间：把作品、记录和正在做的事放在同一个地方，也把 DreamAI、Skyline Express 与 3D 学院场景串成一条清晰的线。",
   ],
   now: [
     "持续打磨 DreamAI 与 LGJ 统一站",
-    "为这个专属站点做体验与性能优化",
+    "为 Dream Space 做体验与性能优化",
     "探索 AI 应用与 3D 场景的结合",
-    "整理 Skyline Express 与 3DGS 学院实景项目",
+    "整理 Skyline Express 与 3D 学院场景项目",
   ],
   skillGroups: [
     {
@@ -172,5 +172,5 @@ export const gameProject = {
   platform: "Web + Windows 桌面端",
   features: ["流式对话与深度思考", "工作模式：先拆计划，再逐步执行", "语音输入、附件阅读与文档工作台", "Web 与 Windows 桌面端双端可用"],
   description:
-    "DreamAI 是一个会思考、能协作的通用智能体：写作、编程、推理与创意，都可以从一句话开始。它在 liguijiang.com/ai，与这个专属站点共用同一个域名。",
+    "DreamAI 是一个会思考、能协作的通用智能体：写作、编程、推理与创意，都可以从一句话开始。它在 liguijiang.com/ai，与 Dream Space 共用同一个域名。",
 };

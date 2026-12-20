@@ -9,7 +9,7 @@ Dream AI 的网页版：一个可以直接在浏览器里使用的通用智能�
 
 - 线上地址：<https://liguijiang.com>
 - 开源仓库：<https://github.com/Li-Guijiang/DreamAI>
-- 开发团队：李贵江 等
+- 开发团队：Dream（LiGuijiang）
 
 ![首页](docs/preview-hero.png)
 
@@ -220,7 +220,7 @@ DreamAI 仓库里的 `dream_ai/` 是命令行版本的智能体内核（Provider
 
 ## 创造者
 
-Dream AI 由李贵江独立研发。GitHub：<https://github.com/Li-Guijiang>
+Dream AI 由 Dream（LiGuijiang）独立研发。GitHub：<https://github.com/Li-Guijiang>
 
 私人联系方式不写入公开仓库；需要时由主人通过验证后在私有档案中查看。
 

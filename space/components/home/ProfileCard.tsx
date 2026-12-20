@@ -27,9 +27,14 @@ export default function ProfileCard({
             </div>
           </div>
           <div>
-            <h1 className="text-xl md:text-3xl font-bold text-slate-900 dark:text-white mb-1 md:mb-2 tracking-wider transition-colors duration-700">
-              {siteConfig.authorName}
-            </h1>
+            <div className="mb-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 md:mb-2">
+              <h1 className="text-xl md:text-3xl font-bold text-slate-900 dark:text-white tracking-wider transition-colors duration-700">
+                {siteConfig.authorName}
+              </h1>
+              <span className="font-mono text-[11px] md:text-sm font-semibold tracking-wide text-sky-600/80 dark:text-sky-300/80">
+                @{siteConfig.englishName}
+              </span>
+            </div>
             <p className="text-sm md:text-base text-slate-700 dark:text-slate-300 font-medium leading-relaxed max-w-md transition-colors duration-700">
               {siteConfig.bio}
             </p>

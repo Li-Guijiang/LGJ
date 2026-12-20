@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Seed Dream Space (Dream-LGJ) with Dream's own content. Run inside /www/wwwroot/lgj/backend."""
+"""Seed Dream Space · 梦境空间 (Dream-LGJ) with Dream's own content. Run inside /www/wwwroot/lgj/backend."""
 import json
 from datetime import datetime, timedelta
 
@@ -12,8 +12,8 @@ from app.models import (
 
 NOW = datetime(2026, 12, 20, 15, 0, 0)
 
-IMG = "/dream/images/dream"
-ACAD = "/dream/images/academy"
+IMG = "/images/dream"
+ACAD = "/images/academy"
 
 CATEGORIES = [
     ("技术", "tech", "工程实践、性能优化与踩坑记录", 0),
@@ -24,19 +24,19 @@ CATEGORIES = [
 
 POSTS = [
     {
-        "title": "你好，这里是 Dream 的个人空间",
+        "title": "你好，这里是 Dream Space",
         "slug": "hello-dream-space",
-        "description": "把 DreamAI 和个人空间收进同一个域名：liguijiang.com 负责 AI，/dream 记录我做过的事。",
-        "content": """# 你好，这里是 Dream 的个人空间
+        "description": "Dream Space（梦境空间）回到 liguijiang.com 根路径；DreamAI 同域在 /ai，还有一个随时可用的悬浮小窗。",
+        "content": """# 你好，这里是 Dream Space（梦境空间）
 
-我是李贵江，网名 **Dream**。这里是我的个人空间，也是 `liguijiang.com` 的另一半。
+我是 **Dream**（LiGuijiang）。这里是 Dream Space（梦境空间），也是 `liguijiang.com` 打开后的第一眼。
 
-## 一个域名，两种温度
+## 一个域名，全部都在这里
 
-- **liguijiang.com**：DreamAI，一个会思考、能协作的通用智能体；
-- **liguijiang.com/dream**：你正在看的这里，记录项目、文章、照片与一路走来的片段。
+- **liguijiang.com**：你正在看的这里，恢复原来的版式、配色与动态壁纸，记录项目、文章、照片与一路走来的片段；
+- **liguijiang.com/ai**：DreamAI，一个会思考、能协作的通用智能体，就在同一个域名的 `/ai`。
 
-以前这些东西散落在不同的页面里，现在我把它们收进了同一个地方。你只需要记住一个域名。
+不用记住第二个域名，也不用另找入口：首页第一屏的 DreamAI 主视觉、导航里的 Dream AI，或者右下角的 **DreamAI 悬浮窗**，在这个网站的任意页面都能直接和它聊。
 
 ## 这里会有什么
 
@@ -106,7 +106,7 @@ DreamAI 是我长期维护的开源项目。它的目标很朴素：做一个**�
 - 自由探索支持 `WASD`、`Q/E` 升降与鼠标锁定。
 
 > 原作：[Qiuzizhao/skyline-express](https://github.com/Qiuzizhao/skyline-express)（1:1 原作，保留署名）。
-> 在线体验：[liguijiang.com/dream/skyline-express](https://liguijiang.com/dream/skyline-express)
+> 在线体验：[liguijiang.com/skyline-express](https://liguijiang.com/skyline-express)
 """,
         "category": "项目",
         "cover": f"{IMG}/skyline-sea.webp",
@@ -117,7 +117,7 @@ DreamAI 是我长期维护的开源项目。它的目标很朴素：做一个**�
     {
         "title": "一个域名，装下我做的所有东西：LGJ 统一站点",
         "slug": "lgj-unified-site",
-        "description": "DreamAI 在主域，个人空间在 /dream；所有源码、部署与数据统一收进 LGJ 仓库。",
+        "description": "个人站在根路径，DreamAI 在同域 /ai；所有源码、部署与数据统一收进 LGJ 仓库。",
         "content": """# 一个域名，装下我做的所有东西
 
 做个人站点最容易变成一件分散的事：博客一个地址、AI 应用一个地址、项目又一个地址。于是我把它们合并了。
@@ -125,14 +125,15 @@ DreamAI 是我长期维护的开源项目。它的目标很朴素：做一个**�
 ## 现在的结构
 
 ```text
-liguijiang.com          → DreamAI · 对话与 AI 工作台
-liguijiang.com/dream    → Dream · 个人空间（本站）
+liguijiang.com          → Dream Space · 梦境空间（本站）
   ├─ /posts             文章
   ├─ /projects          项目
   ├─ /photowall         照片墙
-  ├─ /academy           3DGS 学院实景
+  ├─ /academy           3D 学院场景
   ├─ /skyline-express   驶向天际线
-  └─ /developer         开发者档案
+  ├─ /developer         开发者档案
+  ├─ /ai                DreamAI · 对话与 AI 工作台
+  └─ 右下角悬浮窗        DreamAI · 随时可问
 ```
 
 - **前端**：Next.js 16 + React 19 + Tailwind CSS 4 + framer-motion；
@@ -142,7 +143,7 @@ liguijiang.com/dream    → Dream · 个人空间（本站）
 
 ## 为什么这样拆
 
-主站是 AI 的工作台，`/dream` 更像一间自己的房间：可以慢下来读文章、看照片、翻项目。它们共享同一个域名、同一套视觉语言和同一份「把东西做出来」的认真。
+根路径像一间自己的房间：慢下来读文章、看照片、翻项目；`/ai` 则是 DreamAI 的工作台。它们共享同一个域名、同一套视觉语言和同一份「把东西做出来」的认真。
 
 > 别人只要访问 `liguijiang.com`，就够了。
 """,
@@ -172,7 +173,7 @@ liguijiang.com/dream    → Dream · 个人空间（本站）
 - 玻璃、反光地面和细碎文字是高斯的难点；
 - 优化到浏览器能流畅运行，需要舍得降低点数和分辨率。
 
-这个场景现在已经并入 `liguijiang.com/dream/academy`。我很喜欢它的一点是：它不是一张平面截图，而是一个可以走进去看的地方。
+这个场景现在已经并入 `liguijiang.com/academy`。我很喜欢它的一点是：它不是一张平面截图，而是一个可以走进去看的地方。
 """,
         "category": "技术",
         "cover": f"{ACAD}/cover.jpg",
@@ -193,7 +194,7 @@ liguijiang.com/dream    → Dream · 个人空间（本站）
 - **DreamAI** 从一个想法长成了可用的网页端与桌面端，接入流式输出、工作模式与多模型；
 - **Skyline Express** 从 19 MB 的原版，变成站点里加载更快、可以自由探索的版本；
 - **3DGS 学院** 把一整层校园实景搬进浏览器；
-- **liguijiang.com** 重新整理成统一的入口：AI 在首页，个人空间在 `/dream`。
+- **liguijiang.com** 重新整理成统一的入口：恢复原版的 Dream Space 在根路径，DreamAI 同域在 `/ai`，悬浮窗随时可用。
 
 ## 还在路上的
 
@@ -212,8 +213,8 @@ liguijiang.com/dream    → Dream · 个人空间（本站）
 ]
 
 CHATTERS = [
-    ("把 DreamAI 和我的个人空间合进同一个域名了：liguijiang.com 负责 AI，/dream 记录项目与生活。", "happy", 8, datetime(2026, 12, 20, 11, 0)),
-    ("LGJ 仓库整理完毕：主站、个人空间、后端和部署脚本都收进去了。", "working", 5, datetime(2026, 12, 19, 22, 30)),
+    ("Dream Space 回归：恢复原来的版式与配色、头像换成图三，DreamAI 在 /ai，右下角还多了个随时能聊的悬浮窗。", "happy", 8, datetime(2026, 12, 20, 11, 0)),
+    ("LGJ 仓库整理完毕：主站、DreamAI、后端和部署脚本都收进去了。", "working", 5, datetime(2026, 12, 19, 22, 30)),
     ("Skyline Express 手机端换成轻享版之后，终于不用盯着加载圈等了。", "happy", 6, datetime(2026, 12, 19, 16, 20)),
     ("给自由探索接上了 Pointer Lock：点一下左键锁定鼠标，移动鼠标直接转视角。", "working", 7, datetime(2026, 12, 18, 23, 10)),
     ("3DGS 学院场景重新调了一版光照，高斯点云终于不那么灰了。", "thinking", 4, datetime(2026, 12, 17, 19, 40)),
@@ -236,7 +237,7 @@ ALBUMS = [
         ],
     },
     {
-        "title": "3DGS 学院实景",
+        "title": "3D 学院场景",
         "description": "K2 信息学院 3 楼 · 704 万高斯点重建的整层校园",
         "cover": f"{ACAD}/cover.jpg",
         "photos": [
@@ -261,15 +262,15 @@ ALBUMS = [
 ]
 
 MESSAGES = [
-    ("Dream", f"{IMG}/avatar-dream.jpg", "欢迎来到 Dream 的个人空间。这里记录 AI、代码和一路做过的事。", datetime(2026, 12, 20, 15, 0)),
+    ("Dream", f"{IMG}/avatar-dream.jpg", "欢迎来到 Dream Space · 梦境空间。这里记录 AI、代码和一路做过的事。", datetime(2026, 12, 20, 15, 0)),
     ("访客", "preset:3", "从 DreamAI 点进来的，界面很舒服。祝 LGJ 越来越完整。", datetime(2026, 12, 20, 14, 20)),
     ("访客", "preset:8", "Skyline Express 的轻享版在手机上很顺，3D 的指针锁定也试过了。", datetime(2026, 12, 19, 23, 40)),
     ("Dream", f"{IMG}/avatar-dream.jpg", "DreamAI 开源仓库：https://github.com/Li-Guijiang/DreamAI，欢迎来逛逛。", datetime(2026, 12, 18, 20, 0)),
 ]
 
 CONFIG = {
-    "site_title": "Dream · 个人空间",
-    "site_description": "李贵江（Dream）的个人空间 —— AI、代码、项目与一路走来的记录",
+    "site_title": "Dream Space · 梦境空间",
+    "site_description": "Dream 的 Dream Space（梦境空间）—— 项目、AI 与一路走来的记录",
     "icp_number": "黔ICP备2026016307号-1",
     "icp_link": "https://beian.miit.gov.cn/",
 }
@@ -325,14 +326,14 @@ def main():
                           likes=max(0, 3 - i), parent_id=None, ip="", owner_token="",
                           created_at=when))
         # notice message
-        s.add(NoticeMessage(nickname="Dream", content="欢迎来到 Dream 的个人空间。DreamAI 在 liguijiang.com 首页，这里记录项目与日常。",
+        s.add(NoticeMessage(nickname="Dream", content="欢迎来到 Dream Space · 梦境空间。DreamAI 就在同域的 /ai 和右下角的悬浮窗里，这里记录项目与日常。",
                             ip="", status="approved", created_at=NOW))
         # site config (JSON-encoded values)
         for key, val in CONFIG.items():
             s.add(SiteConfig(key=key, value=json.dumps(val, ensure_ascii=False), description="", updated_at=NOW))
         # user
         s.add(User(username="admin", hashed_password="$2b$12$S5Obrq.DZCLYjiVXZclEDuNbf8/FsCravQrTsrkHEM2eG.0sx3zrq",
-                   nickname="李贵江", avatar=f"{IMG}/avatar-dream.jpg", email="", bio="Dream · 把想法做成能跑的东西", is_admin=True,
+                   nickname="Dream", avatar=f"{IMG}/avatar-dream.jpg", email="", bio="Dream · 把想法做成能跑的东西", is_admin=True,
                    created_at=NOW, updated_at=NOW))
         s.commit()
 

@@ -99,7 +99,7 @@ export function PhotoAdminLoginModal({
   onClose: () => void;
   onSuccess: () => void;
 }) {
-  const [username, setUsername] = useState("李贵江");
+  const [username, setUsername] = useState("Dream");
   const [password, setPassword] = useState("");
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState("");

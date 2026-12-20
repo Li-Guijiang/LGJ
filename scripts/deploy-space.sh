@@ -1,5 +1,5 @@
 #!/bin/bash
-# Deploy the prebuilt Dream 专属站点 (Next.js at root) to /www/wwwroot/lgj/space.
+# Deploy the prebuilt Dream Space（梦境空间） (Next.js at root) to /www/wwwroot/lgj/space.
 # Build locally: python scripts/build-space.py  → .tmp/root-next.tgz + .tmp/root-public-add.tar.gz (assets, when changed)
 # Upload to /root/ then run this script on the server.
 set -e

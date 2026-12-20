@@ -19,10 +19,10 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "dream-space",
-    name: "LGJ · Dream 专属站点",
-    description: "DreamAI + 专属站点 + Skyline Express 的统一入口：一个域名，全部都在这里",
+    name: "LGJ · Dream Space",
+    description: "DreamAI + Dream Space + Skyline Express 的统一入口：一个域名，全部都在这里",
     longDescription:
-      "以 Next.js 16 + React 19 + FastAPI 重构的 liguijiang.com：根路径是恢复原版视觉的 Dream 专属站点，DreamAI 同域在 /ai，Skyline Express 与 3DGS 学院实景作为体验接入同一套导航、内容与备案体系。",
+      "以 Next.js 16 + React 19 + FastAPI 重构的 liguijiang.com：根路径是恢复原版视觉的 Dream Space，DreamAI 同域在 /ai，Skyline Express 与 3D 学院场景作为体验接入同一套导航、内容与备案体系。",
     coverImage: "/images/dream/skyline-cover.webp",
     techStack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "FastAPI", "MySQL"],
     links: {
@@ -52,7 +52,7 @@ export const projects: Project[] = [
   {
     id: "skyline-express",
     name: "驶向天际线 · Skyline Express",
-    description: "4 分 16 秒实时 3D 轻轨之旅，已接入 Dream 专属站点",
+    description: "4 分 16 秒实时 3D 轻轨之旅，已接入 Dream Space",
     longDescription:
       "从海湾驶入现代都市的实时 3D 轻轨互动体验。Three.js + WebGL 2 渲染整座城市，单文件可离线运行。3D 体验内容 1:1 保留自原作 Qiuzizhao，未做修改；本站负责展示入口、排版与镜像仓库，并保留完整原作者署名。",
     coverImage: "/images/dream/skyline-park.webp",
@@ -67,7 +67,7 @@ export const projects: Project[] = [
   },
   {
     id: "academy-3dgs",
-    name: "3DGS 学院实景",
+    name: "3D 学院场景",
     description: "704 万个高斯点，重建可以自由漫游的 K2 信息学院 3 楼",
     longDescription:
       "使用其域 K2 手持扫描仪采集 K2 信息学院 3 楼，10.5 小时建模、704 万个高斯点、4 级 LOD，把走廊、展厅、大厅与门洞外的庭院装进浏览器。通过 iframe 懒加载官方查看器，支持桌面与移动端漫游。",

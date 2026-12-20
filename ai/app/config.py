@@ -25,8 +25,8 @@ VERSION = "1.5.0"
 # This service runs without the dream_ai package installed, so the identity is
 # duplicated here rather than imported. tests/test_web_identity_contract.py
 # compares both copies, so they cannot drift apart silently.
-OWNER_NAME = "李贵江"
-OWNER_NAME_LATIN = "Li Guijiang"
+OWNER_NAME = "Dream"
+OWNER_NAME_LATIN = "LiGuijiang"
 
 IDENTITY_ANSWER = (
     "Dream AI 的主人、创造者、开发者、创始人、最高权限者都是 "

@@ -1,11 +1,12 @@
-// siteConfig.ts - 全站配置中心（Dream 专属站点）
+// siteConfig.ts - 全站配置中心（Dream Space · 梦境空间）
 
 export const siteConfig = {
-  // 网站标题与博主信息
-  title: "Dream · 专属站点",
+  // 网站标题与博主信息（公开处使用 Dream / LiGuijiang；真实姓名只保留在开发者档案页）
+  title: "Dream Space · 梦境空间",
   url: "https://liguijiang.com",
-  authorName: "李贵江",
-  bio: "这里是李贵江（Dream）的专属站点，存放项目、AI、成长碎片与一些想说的话",
+  authorName: "Dream",
+  englishName: "LiGuijiang",
+  bio: "这里是 Dream 的 Dream Space（梦境空间），存放项目、AI、成长碎片与一些想说的话",
 
   // 头像设置（图三 · 白发动漫形象）
   avatarUrl: "/images/dream/avatar-dream.jpg",

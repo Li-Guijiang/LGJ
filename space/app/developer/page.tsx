@@ -432,7 +432,7 @@ export default function DeveloperPage() {
             icon={Code2}
             eyebrow="BEHIND THIS SITE"
             title="这个站点是怎么造出来的"
-            desc="从一个专属站点到 DreamAI 与个人空间同域的统一入口。"
+            desc="从 Dream Space 到 DreamAI 与梦境空间同域的统一入口。"
           />
           <div className="grid gap-4 md:grid-cols-3">
             <div className="rounded-3xl border border-white/40 bg-white/40 p-5 shadow-xl backdrop-blur-md dark:border-white/10 dark:bg-slate-900/40 md:col-span-2 md:p-6">

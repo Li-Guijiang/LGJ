@@ -31,7 +31,7 @@ def profile_path() -> Path:
 
 @dataclass
 class OwnerProfile:
-    name: str = "李贵江"
+    name: str = "Dream"
     latin: str = "Li Guijiang"
     gender: str = ""
     age: int = 0
@@ -146,7 +146,7 @@ def clear_profile() -> Path | None:
 
 def render_profile(profile: OwnerProfile | None, *, include_contacts: bool = True) -> str:
     if profile is None:
-        return "## 主人档案\n- 姓名：李贵江（Li Guijiang）\n- 私有档案尚未配置；身份规则仍然有效。"
+        return "## 主人档案\n- 姓名：Dream（LiGuijiang）\n- 私有档案尚未配置；身份规则仍然有效。"
     lines = [
         "## 主人档案",
         f"- 姓名：{profile.name}（{profile.latin}）",

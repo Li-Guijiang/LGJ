@@ -20,6 +20,7 @@ import BeianBar from "@/components/layout/BeianBar";
 import VisitorTracker from "@/components/layout/VisitorTracker";
 import CacheHealer from "@/components/layout/CacheHealer";
 import DeveloperAnnouncement from "@/components/developer/DeveloperAnnouncement";
+import DreamAIFloating from "@/components/widgets/DreamAIFloating";
 import { siteConfig } from "@/siteConfig";
 
 const geistSans = Geist({
@@ -88,6 +89,7 @@ export default function RootLayout({
                     {children}
                   </main>
                   <ClientWidgets />
+                  <DreamAIFloating />
                   <BeianBar />
                 </ToastProvider>
               </MusicProvider>

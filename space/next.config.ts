@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-// Dream 专属站点构建配置
+// Dream Space 构建配置
 // 整站直接运行在根路径 /；DreamAI 静态站与接口分别挂在 /ai 与 /ai/api
 const nextConfig: NextConfig = {
   compress: true,

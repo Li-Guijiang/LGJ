@@ -44,7 +44,7 @@ export default function BeianBar() {
           </a>
         )}
         <span className="hidden sm:inline text-slate-400 dark:text-slate-500">|</span>
-        <span className="text-slate-500 dark:text-slate-400">© 2026 Dream · 本站内容长期维护</span>
+        <span className="text-slate-500 dark:text-slate-400">© 2026 Dream Space · 梦境空间 · 本站内容长期维护</span>
         <span className="hidden sm:inline text-slate-400 dark:text-slate-500">|</span>
         <Link
           href="/developer"

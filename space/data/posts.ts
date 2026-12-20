@@ -9,7 +9,7 @@ export interface Post {
 }
 
 /**
- * Dream 专属站点文章内容母本（用于演示 / 初始化参考）。
+ * Dream Space 文章内容母本（用于演示 / 初始化参考）。
  * 线上文章正文由 FastAPI + MySQL 提供；这里保留与首页、归档和搜索一致的主题与封面。
  */
 export const postsData: Post[] = [
@@ -24,7 +24,7 @@ export const postsData: Post[] = [
   },
   {
     slug: "lgj-unified-site",
-    title: "LGJ 统一站：DreamAI 与专属站点的一次合流",
+    title: "LGJ 统一站：DreamAI 与 Dream Space 的一次合流",
     description: "一个域名，一次看全：根路径是恢复原版的个人空间，DreamAI 在同域 /ai，还有一座可以漫游的 3D 城市。",
     date: "2026-12-16",
     category: "项目",

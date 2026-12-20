@@ -102,7 +102,13 @@
     ".nextbuild-root-1797752124/types/**/*.ts",
     ".nextbuild-root-1797752124/dev/types/**/*.ts",
     ".nextbuild-root-1797752649/types/**/*.ts",
-    ".nextbuild-root-1797752649/dev/types/**/*.ts"
+    ".nextbuild-root-1797752649/dev/types/**/*.ts",
+    ".nextbuild-root-1797753965/types/**/*.ts",
+    ".nextbuild-root-1797753965/dev/types/**/*.ts",
+    ".nextbuild-root-1797754221/types/**/*.ts",
+    ".nextbuild-root-1797754221/dev/types/**/*.ts",
+    ".nextbuild-root-1797754477/types/**/*.ts",
+    ".nextbuild-root-1797754477/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

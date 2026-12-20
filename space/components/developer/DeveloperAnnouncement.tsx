@@ -38,7 +38,7 @@ const ORANGE = "#F08A6B";
 const INK = "#4A3A33";
 
 const LINES = [
-  `欢迎来到 Dream 的专属站点！我是这里的开发者，${developer.nickname}。`,
+  `欢迎来到 Dream Space · 梦境空间！我是这里的开发者，${developer.nickname}。`,
   "先告诉你一件已经上线的事：我做的通用智能体 DreamAI，现在就在同一个域名下——点开 Dream AI 就能和它对话。",
   "它能流式对话、深度思考，也能在工作模式里先拆计划再动手；写代码、写文案、做推理，都可以从一句话开始。",
   "这个站点会继续记录 DreamAI、LGJ、Skyline Express 与 3DGS 学院。想第一时间看到更新，给公告留句话，我都会看到。",

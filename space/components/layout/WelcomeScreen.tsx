@@ -102,7 +102,7 @@ export default function WelcomeScreen() {
                 className="text-4xl md:text-5xl font-bold text-white tracking-tight"
                 style={{ fontFamily: "'Noto Serif SC', serif" }}
               >
-                Dream · 专属站点
+                Dream Space · 梦境空间
               </span>
             </motion.div>
 

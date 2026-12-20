@@ -17,7 +17,7 @@ export const photoDays: PhotoDay[] = [
     date: "2026-12-20",
     label: "2026年12月20日",
     photos: [
-      { id: "dream-avatar", url: "/images/dream/avatar-dream.jpg", caption: "李贵江（Dream）", orientation: "square" },
+      { id: "dream-avatar", url: "/images/dream/avatar-dream.jpg", caption: "Dream", orientation: "square" },
       { id: "dreamai-desktop", url: "/images/dream/dreamai-desktop.png", caption: "DreamAI 桌面端 · 文档模式", orientation: "landscape" },
       { id: "skyline-cover", url: "/images/dream/skyline-cover.webp", caption: "Skyline Express 实机封面", orientation: "landscape" },
     ],

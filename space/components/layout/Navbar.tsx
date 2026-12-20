@@ -207,17 +207,18 @@ export default function Navbar() {
             <Link
               href="/"
               onClick={handleLogoClick}
-              className={`flex items-center space-x-0.5 select-none shrink-0 whitespace-nowrap ${easterEgg ? "animate-[spin_0.5s_ease-in-out_3]" : ""}`}
+              title="Dream Space · 梦境空间"
+              className={`flex items-center select-none shrink-0 whitespace-nowrap ${easterEgg ? "animate-[spin_0.5s_ease-in-out_3]" : ""}`}
               style={easterEgg ? { animation: "spin 0.5s ease-in-out 6, rainbow 3s linear" } : undefined}
             >
               <span className={`text-xl font-bold tracking-tight ${easterEgg ? "text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-yellow-500 via-green-500 via-blue-500 to-purple-500" : "text-slate-800 dark:text-white"}`} style={{ fontFamily: "'Noto Serif SC', serif" }}>
                 Dream
               </span>
-              <span className={`text-xl font-bold ${easterEgg ? "text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-yellow-500 via-green-500 via-blue-500 to-purple-500" : "text-sky-500 dark:text-sky-400"}`} style={{ fontFamily: "serif" }}>
-                专属
+              <span className={`ml-1 text-xl font-bold tracking-tight ${easterEgg ? "text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-yellow-500 via-green-500 via-blue-500 to-purple-500" : "bg-gradient-to-r from-sky-500 to-cyan-500 bg-clip-text text-transparent dark:from-sky-300 dark:to-cyan-300"}`} style={{ fontFamily: "'Noto Serif SC', serif" }}>
+                Space
               </span>
-              <span className={`text-xl font-bold tracking-tight ${easterEgg ? "text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-yellow-500 via-green-500 via-blue-500 to-purple-500" : "text-slate-800 dark:text-white"}`} style={{ fontFamily: "'Noto Serif SC', serif" }}>
-                站点
+              <span className="ml-1.5 hidden rounded-full border border-sky-400/25 bg-sky-400/10 px-1.5 py-0.5 text-[9px] font-bold tracking-[0.12em] text-sky-600 dark:text-sky-300 2xl:inline-block">
+                梦境空间
               </span>
             </Link>
 
@@ -231,9 +232,9 @@ export default function Navbar() {
                     <a
                       key={link.href}
                       href={link.href}
-                      className="relative ml-0.5 flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-cyan-500/20 bg-cyan-500/10 px-2.5 py-1.5 text-[12.5px] font-semibold text-cyan-700 transition-all duration-200 hover:bg-cyan-500/15 hover:text-cyan-800 dark:border-cyan-300/20 dark:text-cyan-200 dark:hover:text-white xl:text-[13px]"
+                      className="relative ml-1 flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-white/30 bg-gradient-to-r from-sky-500 via-cyan-500 to-indigo-500 px-3 py-2 text-[12.5px] font-bold text-white shadow-[0_8px_24px_-8px_rgba(14,165,233,0.95)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-110 xl:text-[13px]"
                     >
-                      <Icon className="hidden h-3.5 w-3.5 shrink-0 2xl:block" />
+                      <Icon className="h-3.5 w-3.5 shrink-0" />
                       <span>{link.label}</span>
                     </a>
                   );
@@ -335,11 +336,11 @@ export default function Navbar() {
                       key={link.href}
                       href={link.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center gap-3 rounded-lg px-4 py-3 text-cyan-700 transition-colors hover:bg-cyan-500/10 dark:text-cyan-300"
+                      className="mx-1 flex items-center gap-3 rounded-xl bg-gradient-to-r from-sky-500 via-cyan-500 to-indigo-500 px-4 py-3 font-semibold text-white shadow-lg shadow-sky-900/20"
                     >
                       <Icon className="w-5 h-5" />
                       <span className="font-medium">{link.label}</span>
-                      <span className="ml-auto rounded-full bg-cyan-500/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider">AI 助手</span>
+                      <span className="ml-auto rounded-full bg-cyan-500/10 px-2 py-0.5 text-[10px] font-semibold tracking-wider">随问随答</span>
                     </a>
                   );
                 }

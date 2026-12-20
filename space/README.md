@@ -1,6 +1,23 @@
-# Dream 专属站点 · Frontend
+# Dream Space · 梦境空间 · Frontend
 
-Next.js 16 + React 19 + Tailwind CSS 4 + framer-motion personal site, served at the **root** of `https://liguijiang.com` (no `basePath`). Its layout, colors, dynamic video wallpapers, music player, Live2D widget and components are restored from the original YXL design; the owner information is Dream's own.
+Next.js 16 + React 19 + Tailwind CSS 4 + framer-motion personal site, served at the **root** of `https://liguijiang.com` (no `basePath`). Layout, colors, dynamic video wallpapers, music player and components are restored from the original YXL design; the owner information, brand and content are Dream's own.
+
+## Brand / name policy
+
+- Public brand: **Dream Space · 梦境空间** (site title, navbar logo, welcome screen, footer, posts, project names, DB `site_config`).
+- Public owner name: **Dream** / **@LiGuijiang** (profile card, about, AI, messages). **Li Guijiang's real name `李贵江` only appears on the `/developer` profile page** (`data/developer.ts` → `name`; that is the developer-info exception).
+- Site avatar: `public/images/dream/avatar-dream.jpg` — image 3 (white-haired chibi anime), also copied over `images/developer/avatar-real.jpg` & `avatar-moe.jpg`. No real-photo avatar remains.
+- **Live2D mascot removed** (user request): `components/widgets/Live2D.tsx` & `public/live2d/` (213.9 MB) deleted; nothing loads `/live2d/*` now.
+- Academy page heading is simply **3D 学院场景**.
+
+## DreamAI prominence
+
+1. **Home hero (`components/home/DeveloperSpotlight.tsx`)** — first viewport: dark DreamAI product card with icon, badge, tagline, quick prompt chips and a quick-ask form. Typing & sending opens the floating widget with that prompt; "打开完整 DreamAI" links `/ai/`.
+2. **Floating DreamAI widget (`components/widgets/DreamAIFloating.tsx`, mounted in `app/layout.tsx`)** — bottom-right launcher on every page. Opens a 400×640 chat panel that streams from `POST /ai/api/chat` (SSE), with quick suggestions, new-chat, error bubbles and a link to the full `/ai/`. Launcher is compact icon-only below `sm`. Event API: `window.dispatchEvent(new CustomEvent("dreamai:open", { detail: { prompt } }))`.
+3. **Navbar** — `Dream AI` pill is a solid sky→cyan→indigo gradient CTA (mobile menu item too), linking `/ai/`.
+4. DreamAI pages/API remain at `/ai/` & `/ai/api/` (relocated in v1.1); the full-app download/docs pages are still root static.
+
+`components/home/ProfileCard.tsx` shows `Dream` + `@LiGuijiang`; `siteConfig.ts` has `authorName: "Dream"`, `englishName: "LiGuijiang"`, `title: "Dream Space · 梦境空间"`, `bio: "这里是 Dream 的 Dream Space（梦境空间）…"`, `apiBaseUrl: ""`.
 
 ## Quick start
 
@@ -9,13 +26,11 @@ npm ci
 npm run dev              # http://localhost:3000/
 ```
 
-The backend is expected at `http://127.0.0.1:8001` for server-side stats, feed and music routes; in production Nginx routes `/api/` → `:8001`, `/uploads/` → `:8001`, `/admin/` → `:8001`. `siteConfig.apiBaseUrl = ""` → client requests `/api/...` same-origin.
+Backend expected at `http://127.0.0.1:8001`: `/api/` (personal API), `/uploads/`, `/admin/` in production via Nginx; `siteConfig.apiBaseUrl = ""` → same-origin `/api/...`. DreamAI API via `/ai/api/` → 8010.
 
-**DreamAI** is served at `/ai/` from `web/` (with `/ai/api/` → 8010). The home banner and navbar `Dream AI` button link to `/ai/`.
+## Build / deploy
 
-## Build
-
-Use the repo-level UTF-8-safe script (handles Google Fonts network gap and restores `app/layout.tsx` byte-for-byte):
+Repo-level UTF-8-safe build (temporarily removes Google Font imports & restores `app/layout.tsx` byte-for-byte):
 
 ```bash
 cd ..
@@ -23,23 +38,14 @@ python scripts/build-space.py
 # -> space/.nextbuild-root-<ts>/ + .tmp/root-next.tgz
 ```
 
-Or plain `NEXT_DIST_DIR=.nextbuild-custom npm run build` if the build machine can reach Google Fonts.
-
-**Important** for production runtime: `next.config.ts` (no basePath; rewrites for dev) must be present in the deployed `space/` directory.
+`next.config.ts` (no basePath; dev rewrites) must be present in the deployed `space/` directory. Nginx config: `deploy/nginx/liguijiang.com.conf` (no `/live2d/` location any more). Details: [`../docs/DEPLOYMENT.md`](../docs/DEPLOYMENT.md).
 
 ## Routes
 
-`/` home · `/posts` `/posts/[slug]` · `/moments` · `/messages` · `/novel` · `/bookmark` · `/projects` · `/friends` · `/photowall` · `/academy` · `/skyline-express` (+ `/skyline-express/play/` iframe) · `/timeline` · `/music` · `/about` · `/developer` · `/garden` · `/feed` · `/robots.txt` · `/sitemap.xml`.
+`/` · `/posts` `/posts/[slug]` · `/moments` · `/messages` · `/novel` · `/bookmark` · `/projects` · `/friends` · `/photowall` · `/academy` (`3D 学院场景`) · `/skyline-express` (+ `/skyline-express/play/`) · `/timeline` · `/music` · `/about` · `/developer` · `/garden` · `/feed` · `/robots.txt` · `/sitemap.xml`.
 
-## Dream theming notes
+## Notes
 
-- `siteConfig.ts` — title `Dream · 专属站点`, `apiBaseUrl: ""`, restored theme colors & `videos/bg1–3`, music playlist `17943739323`, DreamAI URL `/ai/`.
-- `data/developer.ts` — Dream profile, projects, `gameProject` = DreamAI; `data/posts.ts`, `chatters.ts`, `moments.ts`, `photos.ts`, `albums.ts` are Dream fallback/demo content.
-- `public/images/dream/avatar-dream.jpg` — **image 3 (chibi anime avatar)**, used for site avatar, developer avatar (also copied to `images/developer/avatar-real.jpg` & `avatar-moe.jpg`), messages, about & announcement; no real-photo avatar remains.
-- `public/live2d/` — restored original Live2D models (213.9 MB); `public/videos/` — bg1–bg8; `public/images/academy/` — 3DGS; `public/images/dream/` — DreamAI/Skyline/avatar; `public/skyline-express/` — 3D experience.
-- Skyline Express keeps its original author credit ("1:1 原作 · Qiuzizhao") and the Three.js MIT notice inside the player HTML. `SkylineExperience.tsx` links to `/skyline-express/play/`.
-- Admin console is `/admin/` (backend-provided); frontend photo-admin login calls `/api/photo-admin/*`.
-
-## Deploy
-
-See [../docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md). Current production build ID is produced by `scripts/build-space.py`; Nginx long-caches `/_next/static/` and image/video/live2d aliases; pages are `no-store`.
+- Skyline Express keeps the original author credit ("1:1 原作 · Qiuzizhao") & Three.js MIT notice.
+- Admin console is `/admin/`; admin username is now **Dream** (not the real name); password only in server `.env`.
+- `data/*.ts` are fallback/demo content aligned with the seeded MySQL content (`scripts/seed-space.py`).

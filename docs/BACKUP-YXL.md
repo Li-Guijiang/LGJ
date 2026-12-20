@@ -69,7 +69,7 @@ ops/                         # Nginx 快照、PM2 描述、/root 下 64 个 YXL 
 5. Nginx 中 `location /yxl` 与 `/yxl/*` 改为 **301 → `/`**（上一版 `/` 也 301 回根；保留旧链接可用）；
 6. 释放约 **4.4 GB**（删除后磁盘可用从 ~8.6 GB 回到 ~12 GB）。
 
-**没有搬走什么**：当前 `/` 站点不是从 YXL 数据库复制的，全部内容是本次为 Dream 重新写的（见 `backend/seed_dream.py`）；YXL 的个人照片、留言、AI 对话内容都不会出现在 Dream 专属站点 中。旧 `main` 的 Node 版本代码也原样保留在 `main` 分支。
+**没有搬走什么**：当前 `/` 站点不是从 YXL 数据库复制的，全部内容是本次为 Dream 重新写的（见 `backend/seed_dream.py`）；YXL 的个人照片、留言、AI 对话内容都不会出现在 Dream Space 中。旧 `main` 的 Node 版本代码也原样保留在 `main` 分支。
 
 ## 4. 如果要恢复 YXL
 

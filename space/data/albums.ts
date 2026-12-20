@@ -13,7 +13,7 @@ export interface Album {
 }
 
 /**
- * Dream 专属站点相册内容母本。
+ * Dream Space 相册内容母本。
  * 前端直接使用的图片都位于 /public/images/dream 与 /public/images/academy；
  * 线上相册由后台/数据库管理，这里同时作为内容初始化与演示的参考。
  */
@@ -34,7 +34,7 @@ export const albums: Album[] = [
   },
   {
     id: "academy-3dgs",
-    title: "3DGS 学院实景",
+    title: "3D 学院场景",
     description: "其域 K2 手持扫描仪采集的 K2 信息学院 3 楼，704 万个高斯点重建的整层校园。",
     cover: "/images/academy/cover.jpg",
     date: "2026.05",
@@ -67,7 +67,7 @@ export const albums: Album[] = [
     cover: "/images/dream/avatar-dream.jpg",
     date: "2026.12",
     photos: [
-      { url: "/images/dream/avatar-dream.jpg", caption: "李贵江（Dream）" },
+      { url: "/images/dream/avatar-dream.jpg", caption: "Dream" },
       { url: "/images/dream/skyline-cover.webp", caption: "Skyline Express 实机封面" },
       { url: "/images/dream/dreamai-desktop.png", caption: "DreamAI 桌面端" },
       { url: "/images/dream/dreamai-og.png", caption: "DreamAI 分享封面" },

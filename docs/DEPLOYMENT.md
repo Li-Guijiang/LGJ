@@ -1,6 +1,6 @@
 # 部署与更新 · DEPLOYMENT
 
-> 现在的线上结构：`/` = Dream 专属站点（Next.js 3003，无 basePath）；`/ai` = DreamAI；`/api` = 个人站 FastAPI（8001）；`/ai/api` = DreamAI（8010）；`/admin`、`/uploads`、`/images`、`/videos`、`/live2d`、`/skyline-express` 均在根路径下。
+> 现在的线上结构：`/` = Dream Space（梦境空间，Next.js 3003，无 basePath）；`/ai` = DreamAI；`/api` = 个人站 FastAPI（8001）；`/ai/api` = DreamAI（8010）；`/admin`、`/uploads`、`/images`、`/videos`、`/skyline-express` 均在根路径下；`/live2d/` 已删除。
 
 ## 0. 依赖与目录
 
@@ -8,7 +8,7 @@
 - 代码目录：
   - `/www/wwwroot/liguijiang.com/` — DreamAI：`web/`（静态）、`app/`（FastAPI）、`.venv/`、`.env`、`data/`
   - `/www/wwwroot/liguijiang.com/{lgj,lsl}` — 备赛站 / 工具站
-  - `/www/wwwroot/lgj/space/` — Dream 专属站点 Next 构建 + `public/` + `node_modules` + `next.config.ts`
+  - `/www/wwwroot/lgj/space/` — Dream Space（梦境空间） Next 构建 + `public/` + `node_modules` + `next.config.ts`
   - `/www/wwwroot/lgj/backend/` — FastAPI + `admin/dist` + `uploads/` + `.env`
   - `/www/wwwroot/lgj/venv/` — 后端 Python 依赖
 - MySQL：`Dream-LGJ`（用户 `Dream`）
@@ -37,7 +37,7 @@ curl -s http://127.0.0.1:8010/api/health
 - Nginx 需有 `/ai/` 静态 alias、`/ai/api/` → 8010（`proxy_buffering off`）、`/assets/`、`/downloads/`、`/docs.html` 等静态 location（`deploy/nginx/liguijiang.com.conf` 已包含）。
 - 老 `/index.html` 已 redirect 到 `/ai/`；`/` 不再由 DreamAI 占用。
 
-### 1.2 Dream 专属站点后端
+### 1.2 Dream Space（梦境空间）后端
 
 ```bash
 mkdir -p /www/wwwroot/lgj/{backend,space,venv}
@@ -69,14 +69,14 @@ curl -s http://127.0.0.1:8001/api/health   # {"status":"ok"}
 
 后台在 `/admin/`；Vue `dist` 已把 API / 资源前缀改成 `/api`、`/admin`。Nginx 的 `/admin/` → 8001、`/api/` → 8001、`/uploads/` → 8001。
 
-### 1.3 Dream 专属站点前端（根路径）
+### 1.3 Dream Space（梦境空间）前端（根路径）
 
 ```bash
 # 本地 Node 20+
 cd space && npm ci
 cd ..
 python scripts/build-space.py      # UTF-8-safe；产出 .tmp/root-next.tgz
-# 首次同步源码与素材（含 public/ 的 live2d、videos、images、skyline-express）
+# 首次同步源码与素材（public/ 的 videos、images、skyline-express；无 live2d）
 rsync -a --exclude node_modules --exclude .next --exclude '.nextbuild-*' space/ /www/wwwroot/lgj/space/
 cd /www/wwwroot/lgj/space && npm ci --omit=dev
 # 上传并解包
@@ -90,8 +90,8 @@ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3003/
 **必须注意**：
 - `space/next.config.ts` 必须存在于服务器 `space/` 根目录（现在没有 basePath，但仍需此文件配置 `distDir`/rewrites）；`package.json` 同理。
 - 根路径部署：`basePath` 已移除；`siteConfig.apiBaseUrl = ""` → 请求 `/api`。
-- `public/` 里 `live2d`（213.9 MB）、`videos`、`images`（其中 `developer/avatar-*.jpg` 与 `dream/avatar-dream.jpg` 都是图三头像）、`skyline-express` 需随站上传；这些由 Nginx alias 直接提供。
-- `images/`、`videos/`、`live2d/`、`skyline-express/` 的 Nginx alias 直接指向 `space/public/…`。
+- `public/` 里 `videos`、`images`（其中 `developer/avatar-*.jpg` 与 `dream/avatar-dream.jpg` 都是图三头像）、`skyline-express` 需随站上传；这些由 Nginx alias 直接提供。**Live2D 已移除**，`public/live2d/` 不存在。
+- `images/`、`videos/`、`skyline-express/` 的 Nginx alias 直接指向 `space/public/…`。
 
 ### 1.4 Nginx
 
@@ -110,7 +110,7 @@ nginx -t && nginx -s reload
 | `/api/` | 8001 `/api/` |
 | `/uploads/` | 8001 `/uploads/` |
 | `/admin/` | 8001 `/admin/` |
-| `/images/`、`/videos/`、`/live2d/` | alias `space/public/…` |
+| `/images/`、`/videos/` | alias `space/public/…` |
 | `/skyline-express/play/`、`/skyline-express/` | alias `space/public/skyline-express/…`（play 有 `gzip_static`） |
 | `/_next/static/` | Next 3003，immutable |
 | `/ai/` | 静态 `web/`（`web/ai/index.html` 等） |
@@ -126,8 +126,8 @@ nginx -t && nginx -s reload
 python scripts/build-space.py
 scp .tmp/root-next.tgz root@SERVER:/root/
 ssh root@SERVER 'cd /www/wwwroot/lgj/space && rm -rf .next && mkdir .next && tar -xzf /root/root-next.tgz -C .next && pm2 restart lgj-frontend'
-# 仅改 public（图片 / Live2D / 视频 / Skyline 贴图）
-tar -czf .tmp/root-public-add.tar.gz -C space/public images videos live2d skyline-express
+# 仅改 public（图片 / 视频 / Skyline 贴图）
+tar -czf .tmp/root-public-add.tar.gz -C space/public images videos skyline-express
 scp .tmp/root-public-add.tar.gz root@SERVER:/root/
 ssh root@SERVER 'tar -xzf /root/root-public-add.tar.gz -C /www/wwwroot/lgj/space/public'
 
@@ -142,13 +142,14 @@ nginx -t && nginx -s reload
 ## 2. 验证清单
 
 ```bash
-curl -s https://liguijiang.com/ | grep -o '<title>[^<]*'                  # Dream · 专属站点
+curl -s https://liguijiang.com/ | grep -o '<title>[^<]*'                  # Dream Space · 梦境空间
 curl -s https://liguijiang.com/ai/ | grep -o '<title>[^<]*'               # Dream AI
+curl -s https://liguijiang.com/academy | grep -o '3D 学院场景' | head -1 # 学院标题
+curl -sI https://liguijiang.com/live2d/jsdelivr/random/autoload.js | head -1 # 应为 404
 curl -s https://liguijiang.com/api/health                                  # {"status":"ok"}
 curl -s https://liguijiang.com/ai/api/config | head -c 120                 # DreamAI config
 curl -s https://liguijiang.com/api/site-config
 curl -sI https://liguijiang.com/images/dream/avatar-dream.jpg | head -1   # 200
-curl -sI https://liguijiang.com/live2d/jsdelivr/random/autoload.js | head -1
 curl -sI https://liguijiang.com/videos/bg1.mp4 | head -1
 curl -sI https://liguijiang.com/skyline-express/play/ | head -1
 curl -sI https://liguijiang.com/dream | grep -i location                 # 301 → /
@@ -169,4 +170,6 @@ curl -sI https://liguijiang.com/yxl | grep -i location                  # 301 �
 
 - `scripts/build-space.py` 在构建时临时删除 `next/font/google` import（构建机访问 Google Fonts 失败）并在 `finally` 还原 `app/layout.tsx`（SHA-256 校验）；这是构建机网络妥协，不是线上字体方案。
 - 根路径下 Next 不使用 `NEXT_PUBLIC_API_URL`：`app/page.tsx` 服务端统计硬编码 `http://127.0.0.1:8001`；`app/feed/route.ts`、`app/api/music/route.ts` 同样指向 8001。DreamAI 静态 app.js 的 API base 为 `/ai/api/`。
-- 管理后台账号 / 密码、DB 密码、`SECRET_KEY` 只在服务器 `.env`。首次部署后请改 `PHOTO_ADMIN_PASSWORD_HASH` 并 `pm2 restart lgj-backend`。
+- 管理后台账号 / 密码、DB 密码、`SECRET_KEY` 只在服务器 `.env`。首次部署后请改 `PHOTO_ADMIN_PASSWORD_HASH` 并 `pm2 restart lgj-backend`。管理员登录名是 **`Dream`**（`PHOTO_ADMIN_USERNAME`），不是真实姓名。
+- 真实姓名只出现在 `/developer` 开发者档案页（`space/data/developer.ts` 的 `name`）；其余公开处为 Dream / LiGuijiang。DreamAI 的 `ai/app/config.py` 中 `OWNER_NAME="Dream"`、`OWNER_NAME_LATIN="LiGuijiang"`。
+- 首页 DreamAI 主视觉 = `space/components/home/DeveloperSpotlight.tsx`；全站悬浮窗 = `space/components/widgets/DreamAIFloating.tsx`（在 `app/layout.tsx` 挂载），直接 `POST /ai/api/chat`（SSE）；无需额外 Nginx 路由（走 `/ai/api/`）。
